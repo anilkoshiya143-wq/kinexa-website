@@ -1,0 +1,166 @@
+/* Kinexa lead pop-up.
+   Opens after a visitor has spent 30 seconds (visible tab time, counted
+   across pages) on the site. Closed: hidden for 7 days. Submitted: never
+   shown again on that device. Submissions are emailed via Web3Forms. */
+(function () {
+  var ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY';
+  var DELAY_MS = 30000;
+  var SNOOZE_DAYS = 7;
+  var K_DONE = 'kx_lead_done', K_SNOOZE = 'kx_lead_snooze', K_TIME = 'kx_lead_time';
+
+  function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+  function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
+
+  if (get('localStorage', K_DONE)) return;
+  var snooze = +get('localStorage', K_SNOOZE) || 0;
+  if (Date.now() < snooze) return;
+  if (/^\/contact(\.html)?\/?$/.test(location.pathname)) return; // already on the contact page
+  if (!ACCESS_KEY || ACCESS_KEY.indexOf('WEB3FORMS') === 0) return; // not configured yet
+
+  var spent = +get('sessionStorage', K_TIME) || 0, last = Date.now(), timer = null, shown = false;
+  function tick() {
+    var now = Date.now();
+    if (document.visibilityState === 'visible') spent += now - last;
+    last = now; set('sessionStorage', K_TIME, String(spent));
+    if (spent >= DELAY_MS) { stop(); open(); }
+  }
+  function start() { if (!timer) { last = Date.now(); timer = setInterval(tick, 1000); } }
+  function stop() { clearInterval(timer); timer = null; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') start(); else { tick(); stop(); }
+  });
+  window.addEventListener('pagehide', tick);
+  if (document.visibilityState === 'visible') start();
+
+  var CSS = '' +
+    '.kxl-back{position:fixed;inset:0;z-index:1000;background:rgba(8,24,56,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s}' +
+    '.kxl-back.on{opacity:1}' +
+    '.kxl{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#1d1d1d;border-radius:18px;box-shadow:0 30px 70px rgba(0,30,80,.35);font:16px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}' +
+    '.kxl-back.on .kxl{transform:none}' +
+    '.kxl-top{background:#0055C0;color:#fff;padding:26px 26px 22px;border-radius:18px 18px 0 0;position:relative;overflow:hidden}' +
+    '.kxl-top:after{content:"";position:absolute;right:-60px;top:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,208,7,.16);z-index:0}.kxl-top>*{position:relative;z-index:1}' +
+    '.kxl-eb{display:inline-block;background:#FFD007;color:#1d1d1d;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:10px}' +
+    '.kxl h2{margin:0 0 6px;font-size:26px;line-height:1.15;color:#fff}.kxl-top p{margin:0;color:#DCE8FB;font-size:15px}' +
+    '.kxl form{padding:22px 26px 24px;display:grid;gap:12px}' +
+    '.kxl label{display:grid;gap:4px;font-weight:600;font-size:14px;color:#2B2A2A}' +
+    '.kxl input,.kxl select{font:inherit;font-weight:400;width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #CCD8EA;border-radius:10px;background:#fff;color:#1d1d1d;min-height:46px}' +
+    '.kxl input:focus,.kxl select:focus{outline:none;border-color:#0055C0;box-shadow:0 0 0 3px rgba(0,85,192,.18)}' +
+    '.kxl .kxl-opt{font-weight:400;color:#6b7280}' +
+    '.kxl-go{font:700 17px "Outfit",system-ui,sans-serif;background:#FFD007;color:#1d1d1d;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;min-height:48px;margin-top:4px}' +
+    '.kxl-go:hover{filter:brightness(.96)}.kxl-go[disabled]{opacity:.6;cursor:wait}' +
+    '.kxl-x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}' +
+    '.kxl-x:hover{background:rgba(255,255,255,.28)}' +
+    '.kxl-x:focus-visible,.kxl-go:focus-visible,.kxl-no:focus-visible{outline:3px solid #FFD007;outline-offset:2px}' +
+    '.kxl-fine{font-size:12.5px;color:#6b7280;margin:2px 0 0}' +
+    '.kxl-no{background:none;border:0;color:#0055C0;font:600 14px "Outfit",system-ui,sans-serif;cursor:pointer;padding:6px;justify-self:center}' +
+    '.kxl-err{color:#B42318;font-size:14px;margin:0}' +
+    '.kxl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
+    '.kxl-ok{padding:30px 26px 28px;text-align:center}.kxl-ok h3{margin:10px 0 6px;font-size:22px}.kxl-ok p{margin:0 0 16px;color:#4b5563}' +
+    '@media(max-width:520px){.kxl-back{align-items:flex-end;padding:0}.kxl{border-radius:18px 18px 0 0;max-height:92vh}.kxl-top{border-radius:18px 18px 0 0}}' +
+    '@media(prefers-reduced-motion:reduce){.kxl-back,.kxl{transition:none}}';
+
+  var HELP = ['Knee pain or knee replacement', 'Hip pain or hip replacement', 'Back or neck pain', 'Shoulder pain',
+    'Sports injury', 'Recovery after surgery', 'Balance, dizziness or falls', 'Pregnancy or postpartum', 'Something else / not sure'];
+
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function open() {
+    if (shown || document.querySelector('.kxl-back')) return;
+    if (document.querySelector('dialog[open], [aria-modal="true"]')) { setTimeout(open, 10000); return; }
+    shown = true;
+    var st = el('style', {}); st.textContent = CSS; document.head.appendChild(st);
+    var prevFocus = document.activeElement;
+    var back = el('div', { 'class': 'kxl-back' });
+    var box = el('div', { 'class': 'kxl', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'kxl-h', 'aria-describedby': 'kxl-d' });
+    box.innerHTML =
+      '<button type="button" class="kxl-x" aria-label="Close">&times;</button>' +
+      '<div class="kxl-top"><span class="kxl-eb">Free evaluation</span>' +
+      '<h2 id="kxl-h">Ready to move without pain?</h2>' +
+      '<p id="kxl-d">Leave your details and our Doctor of Physical Therapy team will call you to answer questions and find a time that works.</p></div>' +
+      '<form novalidate>' +
+      '<label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>' +
+      '<label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25"></label>' +
+      '<label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>' +
+      '<label><span>How can we help? <span class="kxl-opt">(optional)</span></span><select name="interest"><option value="">Choose one</option>' +
+      HELP.map(function (h) { return '<option>' + h + '</option>'; }).join('') + '</select></label>' +
+      '<div class="kxl-hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>' +
+      '<p class="kxl-err" role="alert" hidden></p>' +
+      '<button class="kxl-go" type="submit">Request a call back</button>' +
+      '<p class="kxl-fine">We’ll only use this to contact you about your care. Please don’t include medical details here; we’ll go over those by phone.</p>' +
+      '<button type="button" class="kxl-no">No thanks</button>' +
+      '</form>';
+    back.appendChild(box); document.body.appendChild(back);
+    var bodyOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { back.classList.add('on'); });
+    setTimeout(function () { var f = box.querySelector('input[name=name]'); f && f.focus({ preventScroll: true }); }, 50);
+
+    function close(snoozeIt) {
+      if (snoozeIt) set('localStorage', K_SNOOZE, String(Date.now() + SNOOZE_DAYS * 864e5));
+      back.classList.remove('on');
+      document.removeEventListener('keydown', onKey, true);
+      setTimeout(function () { back.remove(); document.body.style.overflow = bodyOverflow; prevFocus && prevFocus.focus && prevFocus.focus({ preventScroll: true }); }, 300);
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(!get('localStorage', K_DONE)); return; }
+      if (e.key === 'Tab') { // keep focus inside the dialog
+        var f = box.querySelectorAll('button,input:not([tabindex="-1"]),select');
+        var vis = Array.prototype.filter.call(f, function (x) { return x.offsetParent !== null; });
+        var a = vis[0], z = vis[vis.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
+    box.querySelector('.kxl-x').addEventListener('click', function () { close(!get('localStorage', K_DONE)); });
+    box.querySelector('.kxl-no').addEventListener('click', function () { close(true); });
+    back.addEventListener('mousedown', function (e) { if (e.target === back) close(true); });
+
+    var form = box.querySelector('form'), err = box.querySelector('.kxl-err'), go = box.querySelector('.kxl-go');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(form);
+      var name = (d.get('name') || '').trim(), phone = (d.get('phone') || '').trim(), email = (d.get('email') || '').trim();
+      var bad = !name ? 'name' : (phone.replace(/\D/g, '').length < 10 ? 'phone' : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'email' : ''));
+      if (bad) {
+        err.textContent = { name: 'Please enter your name.', phone: 'Please enter a phone number with area code.', email: 'Please enter a valid email address.' }[bad];
+        err.hidden = false; form.querySelector('[name=' + bad + ']').focus(); return;
+      }
+      err.hidden = true; go.disabled = true; go.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: 'New website lead: ' + name,
+          from_name: 'Kinexa website pop-up',
+          name: name, phone: phone, email: email,
+          'How can we help': d.get('interest') || 'Not specified',
+          'Page': location.href,
+          botcheck: d.get('botcheck') ? true : ''
+        })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.success) throw new Error('fail');
+        set('localStorage', K_DONE, '1');
+        try { window.gtag && gtag('event', 'generate_lead', { method: 'popup' }); } catch (x) {}
+        box.querySelector('form').outerHTML =
+          '<div class="kxl-ok" tabindex="-1"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD007"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1d1d1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<h3>Thank you, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '!</h3><p>We’ve got your details and will call you shortly. Need us sooner? Call <a href="tel:+19727774104">(972) 777-4104</a>.</p>' +
+          '<button type="button" class="kxl-go">Close</button></div>';
+        var ok = box.querySelector('.kxl-ok'); ok.focus({ preventScroll: true });
+        ok.querySelector('.kxl-go').addEventListener('click', function () { close(false); });
+      }).catch(function () {
+        go.disabled = false; go.textContent = 'Request a call back';
+        err.innerHTML = 'Sorry, something went wrong. Please call us at <a href="tel:+19727774104">(972) 777-4104</a>.';
+        err.hidden = false;
+      });
+    });
+  }
+
+  // For testing: add ?leadpopup to any page URL to open it right away.
+  if (/[?&]leadpopup\b/.test(location.search)) { stop(); setTimeout(open, 300); }
+})();
