@@ -1,0 +1,17 @@
+Kinexa Physical Therapy — Google Analytics 4
+
+Measurement ID installed: G-QD1H7R1T2H
+
+The site now sends:
+- page_view when a site view is rendered (including internal hash navigation)
+- phone_click when a visitor clicks a tel: link
+- appointment_click when a visitor clicks a Kinexa JaneApp booking link
+
+Privacy note:
+- No names, phone numbers, form fields, diagnoses, appointment details, or other patient information are sent to Google Analytics.
+- The current on-site appointment request form is a preview and is not connected to a booking/submission system. The tracking therefore measures clicks to JaneApp, not completed bookings.
+
+Deployment:
+1. Upload/deploy the contents of the kinexa-site folder to the existing Vercel project, replacing the previous site files.
+2. After deployment, visit https://kinexaphysicaltherapy.com and then check Google Analytics > Reports > Realtime.
+3. Test by clicking a phone link and a JaneApp appointment link. Events may take a little time to appear in standard reports; Realtime/DebugView is useful for testing.
