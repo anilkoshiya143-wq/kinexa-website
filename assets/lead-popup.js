@@ -1,6 +1,7 @@
 /* Kinexa lead pop-up.
    Opens after a visitor has spent 60 seconds (visible tab time, counted
-   across pages) on the site. Closed: hidden for 7 days. Submitted: never
+   across pages), or on computers when the mouse heads to close the tab.
+   Closed: hidden for 7 days. Submitted: never
    shown again on that device. Submissions are emailed via Web3Forms. */
 (function () {
   var ACCESS_KEY = 'fd62606a-731f-4b93-a3fe-a24d7db3a60b';
@@ -31,6 +32,19 @@
   });
   window.addEventListener('pagehide', tick);
   if (document.visibilityState === 'visible') start();
+
+  // Exit intent (computers only): open when the mouse leaves through the top
+  // of the window, toward the tabs / address bar / close button. Waits until
+  // the visitor has been on the site at least 10 seconds.
+  var EXIT_MIN_MS = 10000;
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('mouseout', function (e) {
+      if (shown || e.relatedTarget || e.clientY > 0) return;
+      tick();
+      if (spent < EXIT_MIN_MS) return;
+      stop(); open();
+    });
+  }
 
   var CSS = '' +
     '.kxl-back{position:fixed;inset:0;z-index:1000;background:rgba(8,24,56,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s}' +
