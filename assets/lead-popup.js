@@ -105,7 +105,7 @@
       '<div class="kxl-hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>' +
       '<p class="kxl-err" role="alert" hidden></p>' +
       '<button class="kxl-go" type="submit">Request a call back</button>' +
-      '<p class="kxl-fine">We’ll only use this to contact you about your care. Please don’t include medical details here; we’ll go over those by phone.</p>' +
+      '<p class="kxl-fine">We’ll only use this to contact you about your care.</p>' +
       '<button type="button" class="kxl-no">No thanks</button>' +
       '</form>';
     back.appendChild(box); document.body.appendChild(back);
