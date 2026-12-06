@@ -612,6 +612,114 @@ const techPage=k=>{const c=tech[k];return `
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 ${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
+{id:'blog-shoulder-pain-guide',c:'Pain relief',d:'December 6, 2026',m:'8 min read',t:`Shoulder Pain: Common Causes, Home Care, Exercises and When to Get Help`,x:`Why your shoulder hurts, the most common causes, what to do at home, gentle exercises, sleeping tips and the warning signs that need prompt care.`,b:`<style>
+.shguide h2{margin:34px 0 10px}
+.shguide h3{margin:22px 0 6px;font-size:20px}
+.shguide .hg-fig{float:right;width:min(240px,42%);margin:0 0 14px 22px;text-align:center}
+.shguide .hg-fig img{width:100%;height:auto;display:block;background:linear-gradient(160deg,#0055C0,#0B3F92);border-radius:16px;padding:10px 18px}
+.shguide .hg-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.shguide .hg-key{background:#EAF1FC;border-left:5px solid #0055C0;border-radius:10px;padding:14px 18px;margin:18px 0}
+.shguide .hg-key p{margin:0}
+.shguide .hg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0 6px}
+.shguide .hg-card{border:1px solid #DCE5F2;border-radius:14px;padding:14px 16px;background:#fff}
+.shguide .hg-card h3{margin:0 0 6px;font-size:18px;color:#0055C0}
+.shguide .hg-card ul{margin:0;padding-left:18px}
+.shguide .hg-tl{list-style:none;margin:16px 0;padding:0;border-left:3px solid #FFD007}
+.shguide .hg-tl li{position:relative;padding:0 0 16px 22px}
+.shguide .hg-tl li:before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:#0055C0;border:3px solid #fff;box-shadow:0 0 0 2px #0055C0}
+.shguide .hg-tl b{display:block;color:#0055C0}
+.shguide .hg-warn{border:2px solid #D92D20;border-radius:14px;padding:14px 18px;margin:18px 0;background:#FEF3F2}
+.shguide .hg-warn h3{margin:0 0 6px;color:#B42318}
+.shguide .hg-warn ul{margin:6px 0 0;padding-left:18px}
+.shguide .hg-cta{background:#0055C0;color:#fff;border-radius:16px;padding:20px 22px;margin:26px 0 10px}
+.shguide .hg-cta h2{color:#fff;margin:0 0 6px}
+.shguide .hg-cta a{color:#FFD007;font-weight:700}
+@media(max-width:560px){.shguide .hg-fig{float:none;width:200px;margin:0 auto 14px}}
+</style>
+<div class="shguide">
+<p><strong>Shoulder pain is one of the most common reasons people see a physical therapist,</strong> and it can affect everything from reaching a top shelf to sleeping through the night. The good news: most shoulder pain improves with the right mix of activity changes, targeted exercise and hands-on care, often without surgery or injections.</p>
+<p>This guide explains how the shoulder works, the most common causes of pain, what you can do at home, simple exercises that often help and the warning signs that mean you should get checked right away. It’s general education, so <strong>see a healthcare provider for a diagnosis</strong>, especially if your pain is severe or not improving.</p>
+
+<h2>How the shoulder works</h2>
+<p>Your shoulder is the most mobile joint in your body. The ball at the top of the arm bone (humerus) sits in a shallow socket on the shoulder blade, a bit like a golf ball on a tee. That shallow fit allows huge range of motion, but it means the shoulder depends on muscles and soft tissue for stability:</p>
+<ul>
+<li><b>Rotator cuff:</b> four small muscles and their tendons that keep the ball centered in the socket as you move.</li>
+<li><b>Shoulder blade (scapula) muscles:</b> they position the socket so the arm can move smoothly overhead.</li>
+<li><b>Labrum and capsule:</b> a rim of cartilage and a sleeve of tissue that deepen and support the joint.</li>
+<li><b>Bursa:</b> a small fluid-filled cushion that helps tendons glide.</li>
+</ul>
+<p>When any part of this team is irritated, weak or stiff, the shoulder can hurt.</p>
+
+<h2>Common causes of shoulder pain</h2>
+<div class="hg-cards">
+<div class="hg-card"><h3>Rotator cuff irritation</h3><ul><li>The most common cause, often called tendinopathy or impingement</li><li>Ache on the outside of the upper arm</li><li>Pain lifting the arm overhead or out to the side, and lying on that side</li></ul></div>
+<div class="hg-card"><h3>Rotator cuff tear</h3><ul><li>Can follow a fall or come on gradually with age</li><li>Weakness lifting or rotating the arm, plus pain</li><li>Many partial and even some full tears improve with physical therapy</li></ul></div>
+<div class="hg-card"><h3>Frozen shoulder</h3><ul><li>Painful, gradual stiffening of the joint capsule</li><li>Hard to reach behind your back or overhead, in every direction</li><li>More common from ages 40 to 60 and with diabetes or thyroid conditions</li></ul></div>
+<div class="hg-card"><h3>Bursitis</h3><ul><li>Inflamed cushion under the top of the shoulder</li><li>Often happens together with rotator cuff irritation</li><li>Tender, achy shoulder that’s worse with overhead use</li></ul></div>
+<div class="hg-card"><h3>Arthritis</h3><ul><li>Wear of the cartilage in the main joint or at the top of the shoulder (AC joint)</li><li>Deep ache, stiffness and sometimes grinding</li><li>Strength and motion work often eases symptoms</li></ul></div>
+<div class="hg-card"><h3>Instability</h3><ul><li>The shoulder feels loose, slips or dislocates</li><li>Common in younger, active people and after an injury</li><li>Rehab focuses on strength and control</li></ul></div>
+</div>
+<div class="hg-key"><p><strong>Not every shoulder pain comes from the shoulder.</strong> A problem in the neck can send pain to the shoulder blade and down the arm, often with tingling or numbness. A good evaluation checks your neck too. Learn about <a href="#neck-pain">neck pain treatment</a>.</p></div>
+
+<h2>What you can do at home in the first few weeks</h2>
+<ul>
+<li><b>Keep it moving, gently:</b> complete rest and slings (unless prescribed) can make the shoulder stiffer. Use the arm for light, comfortable tasks.</li>
+<li><b>Modify, don’t stop:</b> cut back on the movements that clearly flare it up, such as repeated overhead reaching or heavy lifting, for a while.</li>
+<li><b>Use the traffic-light rule:</b> mild discomfort during activity that settles within a few hours is usually okay. Pain that is sharp, or worse the next morning, means do less.</li>
+<li><b>Ice or heat:</b> ice for 15 minutes can calm a flare; heat can relax tight muscles before exercise. Use whichever feels better.</li>
+<li><b>Mind your posture:</b> slumping rounds the shoulders forward and narrows the space for the rotator cuff. Sit tall and keep your screen at eye level.</li>
+<li><b>Medicines:</b> ask your doctor or pharmacist whether over-the-counter pain relief is safe for you.</li>
+</ul>
+
+<h2>Sleeping with shoulder pain</h2>
+<p>Night pain is one of the most frustrating parts of a sore shoulder. These positions often help:</p>
+<ul>
+<li><b>On your back:</b> place a pillow under the sore arm so the elbow rests slightly forward of your body.</li>
+<li><b>On the good side:</b> hug a pillow in front of you to support the sore arm.</li>
+<li><b>Recliner or extra pillows:</b> sleeping a little upright helps some people.</li>
+<li>Avoid sleeping on the painful side or with the arm overhead.</li>
+</ul>
+
+<h2>Gentle exercises that often help</h2>
+<p>Start slowly, stay within a comfortable range and stop any exercise that causes sharp pain. If you have had a recent injury or surgery, check with your provider first.</p>
+<ol>
+<li><b>Pendulum swings:</b> lean forward with your good hand on a table, let the sore arm hang and gently draw small circles for 30 to 60 seconds.</li>
+<li><b>Shoulder blade squeezes:</b> sit tall and gently squeeze your shoulder blades back and down. Hold 5 seconds, 10 times.</li>
+<li><b>Table slides:</b> sitting at a table, rest your hand on a towel and slide it forward as far as comfortable, then back. 10 times.</li>
+<li><b>Isometric outward rotation:</b> stand in a doorway with your elbow bent at your side and press the back of your hand gently into the frame. Hold 5 to 10 seconds, 5 to 10 times.</li>
+<li><b>Wall walks:</b> face a wall and walk your fingers up as high as is comfortable, then back down. 5 to 10 times.</li>
+<li><b>Band rows:</b> once comfortable, anchor a resistance band and pull your elbows back, squeezing your shoulder blades. 2 sets of 10 to 15.</li>
+</ol>
+<p>As pain settles, a physical therapist progresses you to strengthening for the rotator cuff and shoulder blade muscles, which is what usually keeps the pain from coming back.</p>
+
+<div class="hg-warn"><h3>When to get medical care right away</h3>
+<ul>
+<li>A fall or injury followed by a deformed-looking shoulder, severe pain or being unable to lift the arm</li>
+<li>Sudden, significant weakness in the arm</li>
+<li>Fever, redness and warmth over a swollen, painful joint</li>
+<li>Numbness, tingling or weakness spreading down the arm or into the hand</li>
+<li>Pain that keeps you up every night or is steadily getting worse despite rest</li>
+</ul>
+<p style="margin:10px 0 0"><strong>Call 911 for shoulder, arm or jaw pain with chest pressure, shortness of breath, sweating or nausea.</strong> These can be signs of a heart attack.</p></div>
+
+<h2>How physical therapy helps shoulder pain</h2>
+<p>Research supports physical therapy as a first-line treatment for most shoulder pain, including rotator cuff problems, frozen shoulder and many tears. At your evaluation, a physical therapist pinpoints where the pain is coming from, then builds a plan that may include:</p>
+<ul>
+<li><b>Hands-on treatment</b> to ease pain and restore motion, such as joint mobilization and soft tissue work</li>
+<li><b>Progressive strengthening</b> for the rotator cuff and shoulder blade muscles</li>
+<li><b>Mobility work</b> for a stiff shoulder, upper back and neck</li>
+<li><b>Posture and work setup</b> coaching for desk, lifting and overhead jobs</li>
+<li><b>Sport and activity training</b> to return to golf, tennis, swimming, lifting or work safely</li>
+<li><b>Coordination with your doctor</b> if imaging, injections or a surgical opinion are needed</li>
+</ul>
+<p>Most people notice progress within a few weeks. Frozen shoulder takes longer, often months, but therapy can make that time far more comfortable and functional.</p>
+
+<div class="hg-cta"><h2>Shoulder pain in Plano?</h2>
+<p style="margin:0">At Kinexa Physical Therapy, every visit is one-on-one with a Doctor of Physical Therapy, in our clinic or in your home. In Texas you can start physical therapy without a referral for a limited time, and your first evaluation is free. <a href="#shoulder-pain">Learn about our shoulder pain treatment</a> or <a href="#contact">request an appointment</a>.</p></div>
+
+<p style="font-size:14px;color:var(--muted)">Educational content only; not a substitute for individualized medical advice. See a healthcare provider for diagnosis and treatment. In an emergency, call 911.</p>
+</div>
+`},
 {id:'blog-knee-replacement-guide',c:'Joint replacement',d:'December 6, 2026',m:'9 min read',t:`Knee Replacement: A Patient Guide to Recovery, Exercises and What to Expect`,x:`How to prepare for knee replacement surgery, the motion goals that matter most, a recovery timeline, early exercises and warning signs to watch for.`,b:`<style>
 .kneeguide h2{margin:34px 0 10px}
 .kneeguide h3{margin:22px 0 6px;font-size:20px}
@@ -1331,7 +1439,7 @@ ${altAsk([['Who will treat me at each visit?','A Doctor of Physical Therapy, the
 <p class="altnote">Athletico Physical Therapy is a trademark of its owner. Kinexa Physical Therapy is an independent clinic and is not affiliated with, sponsored by or endorsed by Athletico Physical Therapy. This page describes Kinexa’s own services only. Outcomes vary and cannot be guaranteed.</p></div></section>`;
 
 const SITE='https://www.kinexaphysicaltherapy.com';
-const POSTPATH={'blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
+const POSTPATH={'blog-shoulder-pain-guide':'/blog/shoulder-pain-causes-exercises','blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
 const pathOf=k=>k==='home'?'/':(POSTPATH[k]||'/'+k);
 const keyOf=p=>{p=(p||'/').replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';if(p==='/')return 'home';for(const k in POSTPATH)if(POSTPATH[k]===p)return k;const k=p.slice(1);return views[k]&&k!=='not-found'?k:'not-found'};
 const SEO={
@@ -1358,6 +1466,7 @@ contact:['Contact Us | Kinexa Physical Therapy, Plano TX','Contact Kinexa Physic
 'back-pain':['Back Pain & Sciatica Treatment in Plano | Kinexa PT'],
 'knee-replacement':['Knee Replacement Rehab in Plano, TX | Kinexa PT'],
 'blog-pregnancy-prenatal-postpartum':['Pregnancy & Postpartum Physical Therapy Guide | Kinexa'],
+'blog-shoulder-pain-guide':['Shoulder Pain: Causes, Home Care & Exercises | Kinexa'],
 'blog-knee-replacement-guide':['Knee Replacement Recovery Guide: Exercises & Timeline | Kinexa'],
 'blog-hip-replacement-guide':['Hip Replacement Recovery Guide: Precautions & Exercises | Kinexa'],
 'vestibular-rehab':['Vertigo & Dizziness Physical Therapy in Plano, TX | Kinexa'],
