@@ -254,6 +254,33 @@ footer img{height:96px;width:auto}.fine{border-top:1px solid #C9D6EA;margin-top:
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <meta property="og:title" content="Insurance, Pricing &amp; Billing | Kinexa Physical Therapy Plano"><meta property="og:description" content="We check your benefits before your first visit and tell you what you'll pay. Insurance and self-pay options at Kinexa Physical Therapy in Plano, TX."><meta property="og:url" content="https://www.kinexaphysicaltherapy.com/insurance"><meta property="og:type" content="website"><script type="application/ld+json" id="bc-ld">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.kinexaphysicaltherapy.com/"},{"@type":"ListItem","position":2,"name":"Insurance & pricing, explained up front.","item":"https://www.kinexaphysicaltherapy.com/insurance"}]}</script><style id="impl3d-css">img.impl3d{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;transform-style:flat}.hartw img.impl3d{margin-left:auto;animation:float3d 6s ease-in-out infinite alternate}.speccard img.impl3d{animation:float3d 7s ease-in-out infinite alternate;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}@keyframes float3d{from{transform:translateY(-5px)}to{transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){img.impl3d{animation:none!important}}</style>
 <style id="rot-rom-css">.rot2 .rom{display:flex;align-items:flex-start;gap:.32em}.rot2 .gw{flex:none;display:flex;flex-direction:column;align-items:center;margin-top:.1em}.rot2 .gauge{display:block;width:1.45em;height:.86em;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,208,7,.35))}.rot2 .deg{font:700 .28em/1 "Outfit",system-ui,sans-serif;color:#d6e4ff;letter-spacing:.02em;margin-top:.35em;min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}.rot2 .txt{display:block;min-width:0}</style>
+<style id="simple-home-css">
+section.vhero{background:#fff;color:#1d1d1d;min-height:0;padding-top:56px;padding-bottom:64px;border-bottom:1px solid #E3EAF5}
+section.vhero p.rh1,section.vhero h1.rh1{color:#0B2A5C}
+section.vhero h1.heb,section.vhero .eyebrow{background:#EAF1FC;color:#0055C0}
+section.vhero .rsh{-webkit-text-fill-color:#0B2A5C;color:#0B2A5C;background:none}
+section.vhero .rot2{color:#0055C0}
+section.vhero .rot2 .deg{color:#5B6B82}
+section.vhero .rot2 .gauge{filter:none}
+section.vhero .rot2 .gauge path:first-child{stroke:#DCE5F2}
+section.vhero .rot2 .gauge line:not(.nd),section.vhero .rot2 .gauge circle{stroke:#0B2A5C;fill:#0B2A5C}
+section.vhero .rbar{background:#E3EAF5}
+section.vhero .lede{color:#3A4657;opacity:1}
+section.vhero .hnot{color:#0055C0}
+section.vhero a.btn.o{color:#0055C0}
+section.spec{background:#F5F8FD;color:#1d1d1d}
+section.spec h2{color:#0B2A5C}
+section.spec .lede{color:#3A4657}
+section.spec .speccard{background:#fff;border:1px solid #DCE5F2;color:#1d1d1d;backdrop-filter:none;box-shadow:0 6px 20px rgba(11,42,92,.06)}
+section.spec .speccard:hover{background:#fff;border-color:#0055C0;box-shadow:0 16px 34px rgba(11,42,92,.12)}
+section.spec .spectxt h3{color:#0B2A5C}
+section.spec .spectxt ul{color:#3A4657}
+section.spec .speccard .more{color:#0055C0}
+section.spec .spectxt p,section.spec .spectxt b{color:#0055C0}
+section.spec .speccard img.impl3d{background:linear-gradient(160deg,#0055C0,#0B3F92);border-radius:16px;padding:12px 22px;filter:none}
+section.spec .sphase li{color:#3A4657;background:#fff;border:1px solid #DCE5F2}
+section.spec .sphase b{color:#0B2A5C}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -1075,7 +1102,7 @@ ${['Evaluate','Move better','Get stronger'].map((t,i)=>{const x=60+i*120,y=310-i
 
 const views={
 home:()=>`
-<section class="band hero vhero"><video class="bgv" autoplay muted loop playsinline preload="auto" poster="/assets/clinic-video-poster.jpg" aria-hidden="true"><source src="/assets/clinic-video.mp4" type="video/mp4"></video><div class="vshade"></div><button class="vpause" type="button" aria-label="Pause background video">Pause video</button><div class="wrap"><div>
+<section class="band hero vhero"><div class="wrap"><div>
  <h1 class="eyebrow heb">Physical therapy in Plano, TX</h1>
  <p class="rh1"><span class="rsh">Results</span> <span class="rot2"><span id="rotw">that you come for.</span></span><span class="rbar" id="rbar" aria-hidden="true"></span></p>
  <p class="lede hpain">Have you been given a quick evaluation, generic exercises, feel-good modalities, little hands-on work from your therapist, and told to come back if the pain continues? <b class="hnot">THAT IS NOT REAL PHYSICAL THERAPY.</b></p>
