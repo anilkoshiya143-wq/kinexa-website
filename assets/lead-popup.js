@@ -93,7 +93,7 @@
     var box = el('div', { 'class': 'kxl', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'kxl-h', 'aria-describedby': 'kxl-d' });
     box.innerHTML =
       '<button type="button" class="kxl-x" aria-label="Close">&times;</button>' +
-      '<div class="kxl-top"><span class="kxl-eb">Free evaluation</span>' +
+      '<div class="kxl-top"><span class="kxl-eb">Free 15-minute consultation</span>' +
       '<h2 id="kxl-h">Ready to move without pain?</h2>' +
       '<p id="kxl-d">Leave your details and our Doctor of Physical Therapy team will call you to answer questions and find a time that works.</p></div>' +
       '<form novalidate>' +
