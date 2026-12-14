@@ -637,6 +637,115 @@ const techPage=k=>{const c=tech[k];return `
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 ${k==='gait-balance'?VSIT:''}${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
+{id:'blog-neck-pain-guide',c:'Pain relief',d:'December 14, 2026',m:'8 min read',t:`Neck Pain: Causes, What Helps, Exercises and When to Get Help`,x:`Why your neck hurts, what helps in the first few days, gentle exercises, desk, phone and sleep tips, and the warning signs that need prompt care.`,b:`<style>
+.npguide h2{margin:34px 0 10px}
+.npguide h3{margin:22px 0 6px;font-size:20px}
+.npguide .hg-fig{float:right;width:min(240px,42%);margin:0 0 14px 22px;text-align:center}
+.npguide .hg-fig img{width:100%;height:auto;display:block;background:linear-gradient(160deg,#0055C0,#0B3F92);border-radius:16px;padding:10px 18px}
+.npguide .hg-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.npguide .hg-key{background:var(--tint);border-left:5px solid #0055C0;border-radius:10px;padding:14px 18px;margin:18px 0}
+.npguide .hg-key p{margin:0}
+.npguide .hg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0 6px}
+.npguide .hg-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.npguide .hg-card h3{margin:0 0 6px;font-size:18px;color:light-dark(#0055C0,#8DB8FF)}
+.npguide .hg-card ul{margin:0;padding-left:18px}
+.npguide .hg-tl{list-style:none;margin:16px 0;padding:0;border-left:3px solid #FFD007}
+.npguide .hg-tl li{position:relative;padding:0 0 16px 22px}
+.npguide .hg-tl li:before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:#0055C0;border:3px solid #fff;box-shadow:0 0 0 2px #0055C0}
+.npguide .hg-tl b{display:block;color:light-dark(#0055C0,#8DB8FF)}
+.npguide .hg-warn{border:2px solid #D92D20;border-radius:14px;padding:14px 18px;margin:18px 0;background:light-dark(#FEF3F2,#3A1C1C)}
+.npguide .hg-warn h3{margin:0 0 6px;color:light-dark(#B42318,#FF9C94)}
+.npguide .hg-warn ul{margin:6px 0 0;padding-left:18px}
+.npguide .hg-cta{background:#0055C0;color:#fff;border-radius:16px;padding:20px 22px;margin:26px 0 10px}
+.npguide .hg-cta h2{color:#fff;margin:0 0 6px}
+.npguide .hg-cta a{color:#FFD007;font-weight:700}
+@media(max-width:560px){.npguide .hg-fig{float:none;width:200px;margin:0 auto 14px}}
+</style>
+<div class="npguide">
+<p><strong>Neck pain is one of the most common reasons people see a physical therapist,</strong> and long hours at a desk or on a phone have made it even more common. The good news: most neck pain improves within a few weeks, and the right mix of movement, posture changes and targeted exercise usually helps more than rest or a neck brace.</p>
+<p>This guide explains why necks hurt, what helps in the first days, simple exercises to try, how to set up your desk and sleep more comfortably, and the warning signs that need prompt medical care. It’s general education, so <strong>see a healthcare provider for a diagnosis</strong>, especially if your pain is severe, follows an injury or isn’t improving.</p>
+
+<h2>Why does my neck hurt?</h2>
+<p>Your neck (cervical spine) is made of seven small vertebrae that hold up and move your head, which weighs about 10 to 12 pounds. Discs, small joints, ligaments and muscles share that load. Most neck pain comes from these tissues being strained, stiff or irritated, not from serious damage.</p>
+<div class="hg-cards">
+<div class="hg-card"><h3>Muscle strain and tension</h3><ul><li>Often from long hours at a screen, stress or sleeping in an awkward position</li><li>Aching and tightness into the shoulders and upper back</li><li>Usually improves within days to a few weeks</li></ul></div>
+<div class="hg-card"><h3>Stiff neck joints</h3><ul><li>Pain turning your head, such as checking your blind spot</li><li>Common after waking with a “crick” in the neck</li><li>Responds well to gentle movement and hands-on care</li></ul></div>
+<div class="hg-card"><h3>Pinched nerve (radiculopathy)</h3><ul><li>Pain traveling into the shoulder blade, arm or hand</li><li>May include tingling, numbness or weakness</li><li>Most cases improve with time and the right exercise</li></ul></div>
+<div class="hg-card"><h3>Arthritis and disc changes</h3><ul><li>Age-related wear in the neck joints and discs</li><li>Stiffness and grinding, often worse in the morning</li><li>Movement and strength usually ease symptoms</li></ul></div>
+<div class="hg-card"><h3>Whiplash</h3><ul><li>A sudden back-and-forth movement, often in a car accident</li><li>Neck pain, stiffness and sometimes headaches</li><li>Staying gently active speeds recovery</li></ul></div>
+<div class="hg-card"><h3>Neck-related headaches</h3><ul><li>Headache that starts at the base of the skull</li><li>Often on one side and linked to neck movement or posture</li><li>Physical therapy can reduce how often they happen</li></ul></div>
+</div>
+<div class="hg-key"><p><strong>Good to know:</strong> X-ray and MRI findings like disc bulges and arthritis are very common in people with <em>no</em> neck pain, and become more common with age. For most neck pain, scans aren’t needed in the first weeks. Your provider will order imaging if your symptoms or exam call for it. Learn about <a href="#headaches">headache treatment</a>.</p></div>
+
+<h2>What helps in the first few days</h2>
+<ul>
+<li><b>Keep moving gently:</b> turn and tilt your head within a comfortable range several times a day. Avoid wearing a soft collar unless your doctor prescribes one.</li>
+<li><b>Heat or ice:</b> heat often relaxes tight neck and shoulder muscles; some people prefer ice right after a strain. Use 15 to 20 minutes at a time.</li>
+<li><b>Take screen breaks:</b> every 20 to 30 minutes, look up from your screen, roll your shoulders and change position.</li>
+<li><b>Bring your phone up:</b> hold your phone and tablet closer to eye level instead of bending your head down.</li>
+<li><b>Ease off the triggers:</b> for a few days, limit heavy carrying and the positions that clearly flare your pain.</li>
+<li><b>Medicines:</b> ask your doctor or pharmacist whether over-the-counter pain relief is safe for you.</li>
+</ul>
+
+<h2>Gentle exercises that often help</h2>
+<p>Move slowly and stay within a comfortable range. Stop any exercise that causes sharp pain, dizziness, or tingling or numbness that spreads into your arm.</p>
+<ol>
+<li><b>Chin tucks:</b> sitting tall, gently draw your chin straight back, as if making a double chin. Hold 3 to 5 seconds, 10 times.</li>
+<li><b>Neck rotations:</b> slowly turn your head to look over one shoulder, then the other. 10 times each way.</li>
+<li><b>Side bends:</b> gently tilt your ear toward your shoulder without lifting the shoulder. Hold 15 to 20 seconds, 3 times each side.</li>
+<li><b>Shoulder rolls:</b> roll your shoulders up, back and down in slow circles. 10 times.</li>
+<li><b>Shoulder blade squeezes:</b> gently squeeze your shoulder blades back and down. Hold 5 seconds, 10 times.</li>
+<li><b>Upper trap stretch:</b> sitting on one hand, tilt your head away from that side and slightly forward until you feel a gentle stretch. Hold 20 seconds, 3 times each side.</li>
+<li><b>Doorway chest stretch:</b> with forearms on a door frame, step gently forward to stretch the front of your chest and shoulders. Hold 20 to 30 seconds.</li>
+</ol>
+<p>Stronger shoulder blade and deep neck muscles help your neck hold up through long days, which is why a physical therapist progresses you from stretching to strengthening.</p>
+
+<h2>Desk and phone setup</h2>
+<ul>
+<li><b>Screen height:</b> the top of your monitor at or slightly below eye level, about an arm’s length away.</li>
+<li><b>Laptops:</b> raise the laptop on a stand or books and use a separate keyboard and mouse.</li>
+<li><b>Chair:</b> sit back with your low back supported, feet flat and shoulders relaxed, not shrugged.</li>
+<li><b>Keyboard and mouse:</b> close to your body with your elbows at about 90 degrees.</li>
+<li><b>Phone calls:</b> use a headset or speaker instead of holding the phone between your ear and shoulder.</li>
+</ul>
+<p>See our <a href="#posture-ergonomics">posture and ergonomics</a> care for help with your workspace.</p>
+
+<h2>Sleeping with neck pain</h2>
+<ul>
+<li><b>Pillow height:</b> choose a pillow that keeps your head level with your spine, not tilted up or dropping down.</li>
+<li><b>On your back:</b> a thinner pillow, or one with extra support under the neck.</li>
+<li><b>On your side:</b> a slightly thicker pillow that fills the space between your ear and the mattress.</li>
+<li><b>Avoid stomach sleeping:</b> it keeps your neck turned to one side for hours.</li>
+</ul>
+
+<div class="hg-warn"><h3>When to get medical care right away</h3>
+<ul>
+<li>Neck pain after a fall, car accident or blow to the head</li>
+<li>Numbness, tingling or weakness in the arms or hands that is getting worse</li>
+<li>Trouble with balance, walking or hand coordination</li>
+<li>Neck pain with fever, headache and a stiff neck that makes it hard to bend your chin to your chest</li>
+<li>Unexplained weight loss, a history of cancer, or severe pain that doesn’t ease with rest or position</li>
+</ul>
+<p style="margin:10px 0 0"><strong>Call 911 for a sudden, severe headache, or neck pain with dizziness, trouble speaking, vision changes, facial drooping or weakness on one side of the body.</strong> These can be signs of a stroke or another emergency.</p></div>
+
+<h2>How physical therapy helps neck pain</h2>
+<p>Research supports physical therapy, combining hands-on care with exercise, as a first-line treatment for most neck pain and neck-related headaches. At your evaluation, a physical therapist finds what’s driving your pain and builds a plan that may include:</p>
+<ul>
+<li><b><a href="#manual-therapy">Hands-on treatment</a></b> such as joint mobilization and soft tissue work to ease pain and restore motion</li>
+<li><b>Deep neck and shoulder blade strengthening</b> to support your neck through the day</li>
+<li><b>Mobility work</b> for a stiff neck and upper back</li>
+<li><b>Pinched nerve care</b> to calm arm symptoms</li>
+<li><b>Desk, driving and sleep coaching</b> tailored to your day</li>
+<li><b>Coordination with your doctor</b> if imaging or a specialist opinion are needed</li>
+</ul>
+<p>Many people feel meaningfully better within a few weeks. Neck pain often comes with shoulder or upper back pain, so read our guides to <a href="#blog-shoulder-pain-guide">shoulder pain</a> and <a href="#blog-back-pain-guide">back pain</a> too.</p>
+
+<div class="hg-cta"><h2>Neck pain in Plano?</h2>
+<p style="margin:0">At Kinexa Physical Therapy, every visit is one-on-one with a Doctor of Physical Therapy, in our clinic or in your home. In Texas you can start physical therapy without a referral for a limited time, and you can start with a free 15-minute consultation. <a href="#neck-pain">Learn about our neck pain treatment</a> or <a href="#contact">request an appointment</a>.</p></div>
+
+<p style="font-size:14px;color:var(--muted)">Educational content only; not a substitute for individualized medical advice. See a healthcare provider for diagnosis and treatment. In an emergency, call 911.</p>
+</div>
+`},
 {id:'blog-back-pain-guide',c:'Pain relief',d:'December 14, 2026',m:'9 min read',t:`Back Pain: Causes, What Helps, Exercises and When to Get Help`,x:`Why your back hurts, what helps in the first few days, gentle exercises, sleeping, sitting and lifting tips, and the warning signs that need prompt care.`,b:`<style>
 .bpguide h2{margin:34px 0 10px}
 .bpguide h3{margin:22px 0 6px;font-size:20px}
@@ -1566,7 +1675,7 @@ ${altAsk([['Who will treat me at each visit?','A Doctor of Physical Therapy, the
 <p class="altnote">Athletico Physical Therapy is a trademark of its owner. Kinexa Physical Therapy is an independent clinic and is not affiliated with, sponsored by or endorsed by Athletico Physical Therapy. This page describes Kinexa’s own services only. Outcomes vary and cannot be guaranteed.</p></div></section>`;
 
 const SITE='https://www.kinexaphysicaltherapy.com';
-const POSTPATH={'blog-back-pain-guide':'/blog/back-pain-causes-exercises-relief','blog-shoulder-pain-guide':'/blog/shoulder-pain-causes-exercises','blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
+const POSTPATH={'blog-neck-pain-guide':'/blog/neck-pain-causes-exercises-relief','blog-back-pain-guide':'/blog/back-pain-causes-exercises-relief','blog-shoulder-pain-guide':'/blog/shoulder-pain-causes-exercises','blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
 const pathOf=k=>k==='home'?'/':(POSTPATH[k]||'/'+k);
 const keyOf=p=>{p=(p||'/').replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';if(p==='/')return 'home';for(const k in POSTPATH)if(POSTPATH[k]===p)return k;const k=p.slice(1);return views[k]&&k!=='not-found'?k:'not-found'};
 const SEO={
@@ -1593,6 +1702,7 @@ contact:['Contact Us | Kinexa Physical Therapy, Plano TX','Contact Kinexa Physic
 'back-pain':['Back Pain & Sciatica Treatment in Plano | Kinexa PT'],
 'knee-replacement':['Knee Replacement Rehab in Plano, TX | Kinexa PT'],
 'blog-pregnancy-prenatal-postpartum':['Pregnancy & Postpartum Physical Therapy Guide | Kinexa'],
+'blog-neck-pain-guide':['Neck Pain: Causes, Relief & Exercises | Kinexa'],
 'blog-back-pain-guide':['Back Pain: Causes, Relief & Exercises | Kinexa'],
 'blog-shoulder-pain-guide':['Shoulder Pain: Causes, Home Care & Exercises | Kinexa'],
 'blog-knee-replacement-guide':['Knee Replacement Recovery Guide: Exercises & Timeline | Kinexa'],
