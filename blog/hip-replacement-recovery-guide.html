@@ -729,6 +729,107 @@ const techPage=k=>{const c=tech[k];return `
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 ${k==='gait-balance'?VSIT:''}${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
+{id:'blog-back-pain-guide',c:'Pain relief',d:'December 14, 2026',m:'9 min read',t:`Back Pain: Causes, What Helps, Exercises and When to Get Help`,x:`Why your back hurts, what helps in the first few days, gentle exercises, sleeping, sitting and lifting tips, and the warning signs that need prompt care.`,b:`<style>
+.bpguide h2{margin:34px 0 10px}
+.bpguide h3{margin:22px 0 6px;font-size:20px}
+.bpguide .hg-fig{float:right;width:min(240px,42%);margin:0 0 14px 22px;text-align:center}
+.bpguide .hg-fig img{width:100%;height:auto;display:block;background:linear-gradient(160deg,#0055C0,#0B3F92);border-radius:16px;padding:10px 18px}
+.bpguide .hg-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.bpguide .hg-key{background:var(--tint);border-left:5px solid #0055C0;border-radius:10px;padding:14px 18px;margin:18px 0}
+.bpguide .hg-key p{margin:0}
+.bpguide .hg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0 6px}
+.bpguide .hg-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.bpguide .hg-card h3{margin:0 0 6px;font-size:18px;color:light-dark(#0055C0,#8DB8FF)}
+.bpguide .hg-card ul{margin:0;padding-left:18px}
+.bpguide .hg-tl{list-style:none;margin:16px 0;padding:0;border-left:3px solid #FFD007}
+.bpguide .hg-tl li{position:relative;padding:0 0 16px 22px}
+.bpguide .hg-tl li:before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:#0055C0;border:3px solid #fff;box-shadow:0 0 0 2px #0055C0}
+.bpguide .hg-tl b{display:block;color:light-dark(#0055C0,#8DB8FF)}
+.bpguide .hg-warn{border:2px solid #D92D20;border-radius:14px;padding:14px 18px;margin:18px 0;background:light-dark(#FEF3F2,#3A1C1C)}
+.bpguide .hg-warn h3{margin:0 0 6px;color:light-dark(#B42318,#FF9C94)}
+.bpguide .hg-warn ul{margin:6px 0 0;padding-left:18px}
+.bpguide .hg-cta{background:#0055C0;color:#fff;border-radius:16px;padding:20px 22px;margin:26px 0 10px}
+.bpguide .hg-cta h2{color:#fff;margin:0 0 6px}
+.bpguide .hg-cta a{color:#FFD007;font-weight:700}
+@media(max-width:560px){.bpguide .hg-fig{float:none;width:200px;margin:0 auto 14px}}
+</style>
+<div class="bpguide">
+<p><strong>Back pain is extremely common.</strong> Most adults have it at some point, and for most people it gets better within a few weeks. Even when it’s intense, low back pain is rarely a sign of serious damage. The right mix of staying active, smart self-care and targeted exercise usually works better than rest, and often avoids the need for scans, injections or surgery.</p>
+<p>This guide explains why backs hurt, what helps in the first days, simple exercises to try, how to sleep, sit and lift more comfortably, and the warning signs that need prompt medical care. It’s general education, so <strong>see a healthcare provider for a diagnosis</strong>, especially if your pain is severe, keeps returning or isn’t improving.</p>
+
+<h2>Why does my back hurt?</h2>
+<p>Your spine is a strong, flexible column of bones (vertebrae) separated by cushioning discs and supported by joints, ligaments and layers of muscle. In most cases, back pain comes from these tissues being irritated or overloaded, not from something being “out of place” or broken. Doctors often call this <b>non-specific</b> or <b>mechanical</b> back pain.</p>
+<div class="hg-cards">
+<div class="hg-card"><h3>Muscle or ligament strain</h3><ul><li>Often after lifting, twisting or an unusual activity</li><li>Ache and tightness, sometimes with spasm</li><li>Usually improves within days to a few weeks</li></ul></div>
+<div class="hg-card"><h3>Disc irritation or bulge</h3><ul><li>Often worse with sitting or bending forward</li><li>Can press on a nerve and cause leg pain</li><li>Many disc problems heal on their own with time and the right exercise</li></ul></div>
+<div class="hg-card"><h3>Sciatica</h3><ul><li>Pain traveling down the buttock and leg, often below the knee</li><li>May include tingling, numbness or weakness</li><li>Most cases improve within weeks to a few months</li></ul></div>
+<div class="hg-card"><h3>Stiff or arthritic joints</h3><ul><li>Age-related changes in the small spinal joints and discs</li><li>Stiffness that is often worse in the morning</li><li>Movement and strength usually ease symptoms</li></ul></div>
+<div class="hg-card"><h3>Spinal stenosis</h3><ul><li>Narrowing around the nerves, more common after age 60</li><li>Leg aching or heaviness with standing or walking</li><li>Often eased by sitting or leaning forward</li></ul></div>
+<div class="hg-card"><h3>Pregnancy and postpartum</h3><ul><li>Changing posture, hormones and load on the pelvis</li><li>Pain in the low back or pelvis</li><li>Responds well to tailored exercise</li></ul></div>
+</div>
+<div class="hg-key"><p><strong>Good to know:</strong> MRI and X-ray findings like “disc bulges” and “degeneration” are very common in people with <em>no</em> pain at all, and become more common with age. For most back pain, scans aren’t needed in the first weeks and don’t change the treatment. Your provider will order imaging if your symptoms or exam call for it.</p></div>
+
+<h2>What helps in the first few days</h2>
+<ul>
+<li><b>Stay active:</b> bed rest slows recovery. Keep moving gently with short walks and normal daily tasks, even if you have to go slower.</li>
+<li><b>Change positions often:</b> avoid staying in any one position, sitting or standing, for too long. Get up and move every 20 to 30 minutes.</li>
+<li><b>Heat or ice:</b> heat often relaxes tight muscles; some people prefer ice in the first day or two. Use 15 to 20 minutes at a time, whichever feels better.</li>
+<li><b>Ease off the triggers:</b> for a few days, limit heavy lifting and the movements that clearly flare your pain, then build back up.</li>
+<li><b>Medicines:</b> ask your doctor or pharmacist whether over-the-counter pain relief is safe for you.</li>
+<li><b>Stay positive:</b> worry and stress can make pain feel worse. Remember that most back pain improves, and pain doesn’t always mean harm.</li>
+</ul>
+
+<h2>Gentle exercises that often help</h2>
+<p>Move slowly and stay within a comfortable range. Mild stretching discomfort is fine; stop any exercise that causes sharp pain or makes leg symptoms spread further down the leg.</p>
+<ol>
+<li><b>Walking:</b> one of the best things for back pain. Start with 5 to 10 minutes a few times a day and build up.</li>
+<li><b>Knee-to-chest:</b> lying on your back, gently bring one knee toward your chest. Hold 20 seconds, 3 times each side.</li>
+<li><b>Pelvic tilts:</b> lying on your back with knees bent, gently flatten your low back into the floor, then relax. 10 times.</li>
+<li><b>Cat-camel:</b> on hands and knees, slowly round your back up, then let it gently sag. 10 times.</li>
+<li><b>Prone press-ups:</b> lying on your stomach, place your hands under your shoulders and gently press your upper body up, letting your hips stay down. 10 times. Many people with disc-related pain find this helpful; skip it if it makes your pain worse.</li>
+<li><b>Bridges:</b> lying on your back with knees bent, squeeze your buttocks and lift your hips. Hold 3 to 5 seconds, 10 times.</li>
+<li><b>Bird dog:</b> on hands and knees, reach one arm forward and the opposite leg back, keeping your back level. Hold 5 seconds, 5 to 10 times each side.</li>
+</ol>
+<p>Back pain is different for everyone. A position that relieves one person’s pain can aggravate another’s, which is why a physical therapist matches exercises to how <em>your</em> pain responds. Learn about the <a href="#mckenzie-method">McKenzie Method</a>.</p>
+
+<h2>Everyday tips for a happier back</h2>
+<ul>
+<li><b>Sleeping:</b> on your side with a pillow between your knees, or on your back with a pillow under your knees. A medium-firm mattress suits most people.</li>
+<li><b>Sitting:</b> sit back in the chair with a small cushion or rolled towel behind your low back, feet flat, and screen at eye level. See our <a href="#posture-ergonomics">posture and ergonomics</a> care.</li>
+<li><b>Lifting:</b> keep the load close, bend at your hips and knees, tighten your stomach muscles and turn with your feet instead of twisting. Read <a href="#blog-lifting">how to lift with better body mechanics</a>.</li>
+<li><b>Getting out of bed:</b> roll onto your side, drop your legs off the bed and push up with your arms.</li>
+<li><b>Driving:</b> adjust the seat so your knees are about level with your hips, and take breaks on long drives.</li>
+<li><b>Long term:</b> regular walking, strength training, a healthy weight, good sleep and not smoking all help protect your back.</li>
+</ul>
+
+<div class="hg-warn"><h3>When to get medical care right away</h3>
+<ul>
+<li>New trouble controlling your bladder or bowels, or numbness in the groin or inner thighs</li>
+<li>Weakness in a leg or foot that is getting worse, such as a foot that drags</li>
+<li>Back pain after a significant fall or accident</li>
+<li>Back pain with fever, or unexplained weight loss</li>
+<li>A history of cancer, or pain that is severe and constant, including at night, and doesn’t change with position</li>
+</ul>
+<p style="margin:10px 0 0"><strong>Go to the emergency room or call 911 for loss of bladder or bowel control, numbness in the groin area, or sudden leg weakness.</strong> These can be signs of a rare but serious nerve compression that needs urgent care.</p></div>
+
+<h2>How physical therapy helps back pain</h2>
+<p>Clinical guidelines recommend staying active and exercise-based care like physical therapy as first-line treatment for most back pain, before imaging, injections or surgery. At your evaluation, a physical therapist finds what’s driving your pain and builds a plan that may include:</p>
+<ul>
+<li><b>Hands-on treatment</b> such as joint mobilization, <a href="#spinal-manipulation">spinal manipulation</a> and soft tissue work to ease pain and stiffness</li>
+<li><b>Directional exercises</b> matched to the positions and movements that relieve your pain</li>
+<li><b>Core, hip and back strengthening</b> to support your spine and help prevent flare-ups</li>
+<li><b>Sciatica care</b> to calm nerve pain and centralize leg symptoms</li>
+<li><b>Lifting, work and sport coaching</b> so you can return to what you do with confidence</li>
+<li><b>Coordination with your doctor</b> if imaging, medicine or a specialist opinion are needed</li>
+</ul>
+<p>Many people feel meaningfully better within a few weeks, and learning to manage flare-ups yourself is a big part of keeping pain from coming back.</p>
+
+<div class="hg-cta"><h2>Back pain in Plano?</h2>
+<p style="margin:0">At Kinexa Physical Therapy, every visit is one-on-one with a Doctor of Physical Therapy, in our clinic or in your home. In Texas you can start physical therapy without a referral for a limited time, and you can start with a free 15-minute consultation. <a href="#back-pain">Learn about our back pain and sciatica treatment</a> or <a href="#contact">request an appointment</a>.</p></div>
+
+<p style="font-size:14px;color:var(--muted)">Educational content only; not a substitute for individualized medical advice. See a healthcare provider for diagnosis and treatment. In an emergency, call 911.</p>
+</div>
+`},
 {id:'blog-shoulder-pain-guide',c:'Pain relief',d:'December 6, 2026',m:'8 min read',t:`Shoulder Pain: Common Causes, Home Care, Exercises and When to Get Help`,x:`Why your shoulder hurts, the most common causes, what to do at home, gentle exercises, sleeping tips and the warning signs that need prompt care.`,b:`<style>
 .shguide h2{margin:34px 0 10px}
 .shguide h3{margin:22px 0 6px;font-size:20px}
@@ -1557,7 +1658,7 @@ ${altAsk([['Who will treat me at each visit?','A Doctor of Physical Therapy, the
 <p class="altnote">Athletico Physical Therapy is a trademark of its owner. Kinexa Physical Therapy is an independent clinic and is not affiliated with, sponsored by or endorsed by Athletico Physical Therapy. This page describes Kinexa’s own services only. Outcomes vary and cannot be guaranteed.</p></div></section>`;
 
 const SITE='https://www.kinexaphysicaltherapy.com';
-const POSTPATH={'blog-shoulder-pain-guide':'/blog/shoulder-pain-causes-exercises','blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
+const POSTPATH={'blog-back-pain-guide':'/blog/back-pain-causes-exercises-relief','blog-shoulder-pain-guide':'/blog/shoulder-pain-causes-exercises','blog-knee-replacement-guide':'/blog/knee-replacement-recovery-guide','blog-hip-replacement-guide':'/blog/hip-replacement-recovery-guide','blog-pregnancy-prenatal-postpartum':'/blog/pregnancy-prenatal-postpartum-physical-therapy','news-commitment':'/blog/our-commitment-to-personalized-care','news-first-visit':'/blog/what-to-expect-first-physical-therapy-visit','blog-when-pt-helps':'/blog/when-might-physical-therapy-help','blog-lifting':'/blog/how-to-lift-with-better-body-mechanics','blog-balance':'/blog/simple-ways-to-support-balance','blog-sitting':'/blog/breaking-up-long-periods-of-sitting','blog-urgent-care':'/blog/when-to-seek-urgent-medical-care','news-home-prep':'/blog/prepare-your-home-before-joint-replacement'};
 const pathOf=k=>k==='home'?'/':(POSTPATH[k]||'/'+k);
 const keyOf=p=>{p=(p||'/').replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';if(p==='/')return 'home';for(const k in POSTPATH)if(POSTPATH[k]===p)return k;const k=p.slice(1);return views[k]&&k!=='not-found'?k:'not-found'};
 const SEO={
@@ -1584,6 +1685,7 @@ contact:['Contact Us | Kinexa Physical Therapy, Plano TX','Contact Kinexa Physic
 'back-pain':['Back Pain & Sciatica Treatment in Plano | Kinexa PT'],
 'knee-replacement':['Knee Replacement Rehab in Plano, TX | Kinexa PT'],
 'blog-pregnancy-prenatal-postpartum':['Pregnancy & Postpartum Physical Therapy Guide | Kinexa'],
+'blog-back-pain-guide':['Back Pain: Causes, Relief & Exercises | Kinexa'],
 'blog-shoulder-pain-guide':['Shoulder Pain: Causes, Home Care & Exercises | Kinexa'],
 'blog-knee-replacement-guide':['Knee Replacement Recovery Guide: Exercises & Timeline | Kinexa'],
 'blog-hip-replacement-guide':['Hip Replacement Recovery Guide: Precautions & Exercises | Kinexa'],
