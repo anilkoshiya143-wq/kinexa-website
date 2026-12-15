@@ -3,5 +3,15 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/home-exercise-program", "destination": "/how-we-treat", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.(webp|jpg|png|mp4)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/assets/3d/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    }
   ]
 }
