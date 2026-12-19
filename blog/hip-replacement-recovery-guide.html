@@ -672,7 +672,7 @@ const painPage=k=>{const c=pain[k];const lbl=k==='post-op'?'Surgeries we treat':
 <div class="note"><h3>${lbl}</h3><ul class="checks">${c.signs.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 <section class="band tint"><div class="wrap split"><div><h2>How we treat it</h2><p>Your first visit is a full evaluation with your Doctor of Physical Therapy. You leave with a diagnosis in plain words, a written plan and exercises to start right away.</p></div>
 <ul class="checks">${c.treat.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>
-${howBlock}${whyBlock}
+${howBlock}${whySolo}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const tech={
@@ -761,7 +761,7 @@ const techPage=k=>{const c=tech[k];return `
 <div class="ctas"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Request an Appointment</a><a class="btn o" href="tel:+19727774104">Call ${PHONE}</a></div></div>${heroArt(k)}</div></section>
 <section class="band"><div class="wrap split"><div><h2>What it is</h2><p>${c.what}</p></div>
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
-${k==='gait-balance'?VSIT:''}${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
+${k==='gait-balance'?VSIT:''}${whySolo}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
 {id:'blog-plantar-fasciitis-guide',c:'Pain relief',d:'December 14, 2026',m:'8 min read',t:`Plantar Fasciitis: Causes of Heel Pain, Exercises and What Helps`,x:`Why the bottom of your heel hurts with your first steps, what helps, stretching and strengthening exercises, footwear tips and when to see a provider.`,b:`<style>
 .pfguide h2{margin:34px 0 10px}
@@ -1529,7 +1529,7 @@ const svcPage=k=>{const c=svc[k];return `
 <section class="band tint"><div class="wrap"><h2>What to expect</h2><ol class="journey" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${c.steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
 ${c.extra||''}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Serving Plano and nearby communities</h2><p>${c.local}</p></div></section>
-${whyBlock}
+${whySolo}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const condPage=k=>{const c=cond[k];return `
@@ -1538,7 +1538,7 @@ const condPage=k=>{const c=cond[k];return `
 <section class="band"><div class="wrap split"><div><h2>Why rehab matters</h2><p>${c.what}</p></div>
 <div class="note"><h3>What you get at Kinexa</h3>${whyList(4)}</div></div></section>
 <section class="band tint"><div class="wrap"><h2>Your recovery, phase by phase</h2><p>Timelines vary by surgery, your surgeon's protocol and your progress. You move to the next phase when you meet its goals, not just when the calendar says so.</p>${phaseTable(c.ph)}</div></section>
-${howBlock}${whyBlock}
+${howBlock}${whySolo}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const stairs=`<div class="fig" aria-label="Recovery staircase from evaluation to back to life"><svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img">
@@ -1640,7 +1640,7 @@ home:()=>`
 <div class="wvs"><div class="wcol"><h3>If you wait</h3><ul><li>You start moving around the pain, and other joints pick up the extra load.</li><li>Muscles weaken and stiffen from doing less.</li><li>Sleep, work and the things you enjoy get harder.</li><li>Recovery often takes longer when you do start.</li></ul></div>
 <div class="wcol go"><h3>If you start now</h3><ul><li>You find out what's actually causing the problem.</li><li>Treatment calms pain early, before habits set in.</li><li>Strength and confidence come back while it's easier.</li><li>You get a plan to keep the problem from returning.</li></ul></div></div>
 <p style="margin-top:20px"><a class="btn b" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Book your free 15-minute consultation</a></p></div></section>
-${whyBlock}
+${whySolo}
 <section class="band"><div class="wrap split"><img class="clpic" src="/assets/clinic-storefront.webp" alt="Kinexa Physical Therapy storefront at 1905 W 15th Street, Suite 106, Plano, TX" width="1400" height="933" loading="lazy">
 <div><span class="eyebrow" style="background:var(--tint);color:var(--blue)">Meet your therapist</span><h2>Dr. Koshiya, PT, DPT, M.Ed.</h2><div class="xpb"><span class="xpn">15</span><span class="xpt"><b>years of experience</b>helping patients recover from surgery, pain and injury and get back to the activities they love</span></div><p>Kinexa's founder treats every patient personally. You'll see the same Doctor of Physical Therapy from your first visit to your last, never a hand-off.</p><p><b>Doctorate in Physical Therapy</b>, A. T. Still University<br><b>Master of Education</b>, Kinesiology, Exercise and Sport Science, Wayne State University</p><a class="btn b" href="#team">Meet Dr. Koshiya</a></div></div></section>
 <section class="band tint"><div class="wrap" style="max-width:900px"><h2>Questions we hear a lot</h2>${faqHTML([
