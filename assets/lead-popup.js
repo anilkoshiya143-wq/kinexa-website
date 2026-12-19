@@ -163,7 +163,7 @@
         try { window.gtag && gtag('event', 'generate_lead', { method: 'popup' }); } catch (x) {}
         box.querySelector('form').outerHTML =
           '<div class="kxl-ok" tabindex="-1"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD007"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1d1d1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '<h3>Thank you, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '!</h3><p>We’ve got your details and will call you shortly. Need us sooner? Call <a href="tel:+19727774104">(972) 777-4104</a>.</p>' +
+          '<h3>Thank you, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '!</h3><p>We’ve got your details and will call you within one business day. Need us sooner? Call <a href="tel:+19727774104">(972) 777-4104</a>.</p>' +
           '<button type="button" class="kxl-go">Close</button></div>';
         var ok = box.querySelector('.kxl-ok'); ok.focus({ preventScroll: true });
         ok.querySelector('.kxl-go').addEventListener('click', function () { close(false); });

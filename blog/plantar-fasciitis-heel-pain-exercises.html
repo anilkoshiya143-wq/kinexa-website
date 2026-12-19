@@ -1565,14 +1565,14 @@ home:()=>`
  <div class="ctas" style="margin-top:28px"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Book your free 15-minute consultation</a><a class="btn o" href="#prehab">Prehab before surgery</a></div>
 </div></section>
 <section class="band qreq"><div class="wrap qgrid">
-<div><h2>Request an appointment</h2><p>Tell us a little about what's going on and our team will reach out to schedule your free 15-minute consultation. <b>No referral needed to get started.</b></p>
+<div><h2>Request an appointment</h2><p>Tell us a little about what's going on and our team will reach out to schedule your free 15-minute consultation. We reply within one business day. <b>No referral needed to get started.</b></p>
 <ul class="qwhy"><li><b>One-on-one, every visit</b>Your Doctor of Physical Therapy treats you personally, start to finish.</li><li><b>No referral needed</b>Texas law lets you start physical therapy directly.</li><li><b>Free benefits check</b>We confirm your coverage and cost before your first visit.</li></ul></div>
 <form id="qreq" class="card cform" novalidate><h3>Get started</h3>
 <label>Name<input name="name" autocomplete="name" required></label>
 <div class="two"><label>Phone<input name="phone" type="tel" autocomplete="tel" required><small class="fhint">We only use your number to schedule. No spam.</small></label><label>Email<input name="email" type="email" autocomplete="email"></label></div>
 <label>Where does it hurt?<select name="area"><option>Not sure</option><option>Neck</option><option>Shoulder</option><option>Back</option><option>Hip</option><option>Knee</option><option>Foot &amp; ankle</option><option>Dizziness or balance</option><option>Recovering from surgery</option><option>Other</option></select></label>
 <label>Preferred setting<select name="setting"><option>Not sure yet</option><option>In-clinic</option><option>In-home</option></select></label>
-<button class="btn y" type="submit">Request my appointment</button>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><button class="btn y" type="submit">Request my appointment</button>
 <p class="qmsg" role="status" hidden></p>
 <p style="font-size:14px;margin:0">Prefer to book yourself? <a href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Book online</a> or call <a href="tel:+19727774104">${PHONE}</a>.</p></form>
 </div></section>
@@ -2076,10 +2076,15 @@ function render(){
   else{tg.forEach(el=>el.classList.add('in'));const sp=document.querySelector('.spec');if(sp)sp.classList.add('in')}}
  const qf=document.getElementById('qreq');
  if(qf)qf.addEventListener('submit',e=>{e.preventDefault();const m=qf.querySelector('.qmsg');m.hidden=false;
-  if(!qf.name.value.trim()||!qf.phone.value.trim()){m.textContent='Please add your name and phone number.';return}
-  const body=`Appointment request\nName: ${qf.name.value}\nPhone: ${qf.phone.value}\nEmail: ${qf.email.value||'(not given)'}\nArea: ${qf.area.value}\nSetting: ${qf.setting.value}`;
-  const href='mailto:info@kinexaphysicaltherapy.com?subject='+encodeURIComponent('Appointment request from the website')+'&body='+encodeURIComponent(body);
-  m.innerHTML='Your request is ready. <a href="'+href+'">Open it in your email app to send</a>, or call '+PHONE+'.';location.href=href;});
+  const nm=qf.elements.name.value.trim(),ph=qf.elements.phone.value.trim(),em=qf.elements.email.value.trim();
+  if(!nm||ph.replace(/\D/g,'').length<10){m.textContent='Please add your name and a phone number with area code.';return}
+  const btn=qf.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending…';
+  const data={access_key:'fd62606a-731f-4b93-a3fe-a24d7db3a60b',subject:'Appointment request: '+nm,from_name:'Kinexa website appointment form',name:nm,phone:ph,'Where does it hurt':qf.elements.area.value,'Preferred setting':qf.elements.setting.value,Page:location.href,botcheck:qf.elements.botcheck&&qf.elements.botcheck.checked?true:''};if(em)data.email=em;
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{if(!j||!j.success)throw new Error('fail');
+   m.textContent='Thank you, '+nm.split(' ')[0]+'! We received your request and will reply within one business day. Need us sooner? Call '+PHONE+'.';qf.reset();try{window.gtag&&gtag('event','generate_lead',{method:'appointment_form'})}catch(x){}})
+  .catch(()=>{const body=`Appointment request\nName: ${nm}\nPhone: ${ph}\nEmail: ${em||'(not given)'}\nArea: ${qf.elements.area.value}\nSetting: ${qf.elements.setting.value}`;const href='mailto:info@kinexaphysicaltherapy.com?subject='+encodeURIComponent('Appointment request from the website')+'&body='+encodeURIComponent(body);
+   m.innerHTML='Sorry, your request didn\'t go through. Please call '+PHONE+' or <a href="'+href+'">email it to us</a>.'})
+  .finally(()=>{btn.disabled=false});});
  document.querySelectorAll('[data-area]').forEach(el=>{const on=v=>document.querySelectorAll('[data-area="'+el.dataset.area+'"]').forEach(x=>x.classList.toggle('hot',v));el.addEventListener('mouseenter',()=>on(true));el.addEventListener('mouseleave',()=>on(false));el.addEventListener('focus',()=>on(true));el.addEventListener('blur',()=>on(false))});
  const iq=document.getElementById('inq');
  if(iq)iq.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('inqmsg');m.hidden=false;
