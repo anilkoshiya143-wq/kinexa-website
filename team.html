@@ -569,7 +569,7 @@ const painPage=k=>{const c=pain[k];const lbl=k==='post-op'?'Surgeries we treat':
 <div class="note"><h3>${lbl}</h3><ul class="checks">${c.signs.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 <section class="band tint"><div class="wrap split"><div><h2>How we treat it</h2><p>Your first visit is a full evaluation with your Doctor of Physical Therapy. You leave with a diagnosis in plain words, a written plan and exercises to start right away.</p></div>
 <ul class="checks">${c.treat.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>
-${howBlock}${whySolo}
+${howBlock}${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const tech={
@@ -658,7 +658,7 @@ const techPage=k=>{const c=tech[k];return `
 <div class="ctas"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Request an Appointment</a><a class="btn o" href="tel:+19727774104">Call ${PHONE}</a></div></div>${heroArt(k)}</div></section>
 <section class="band"><div class="wrap split"><div><h2>What it is</h2><p>${c.what}</p></div>
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
-${k==='gait-balance'?VSIT:''}${whySolo}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
+${k==='gait-balance'?VSIT:''}${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
 {id:'blog-plantar-fasciitis-guide',c:'Pain relief',d:'December 14, 2026',m:'8 min read',t:`Plantar Fasciitis: Causes of Heel Pain, Exercises and What Helps`,x:`Why the bottom of your heel hurts with your first steps, what helps, stretching and strengthening exercises, footwear tips and when to see a provider.`,b:`<style>
 .pfguide h2{margin:34px 0 10px}
@@ -1426,7 +1426,7 @@ const svcPage=k=>{const c=svc[k];return `
 <section class="band tint"><div class="wrap"><h2>What to expect</h2><ol class="journey" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${c.steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
 ${c.extra||''}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Serving Plano and nearby communities</h2><p>${c.local}</p></div></section>
-${whySolo}
+${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const condPage=k=>{const c=cond[k];return `
@@ -1435,7 +1435,7 @@ const condPage=k=>{const c=cond[k];return `
 <section class="band"><div class="wrap split"><div><h2>Why rehab matters</h2><p>${c.what}</p></div>
 <div class="note"><h3>What you get at Kinexa</h3>${whyList(4)}</div></div></section>
 <section class="band tint"><div class="wrap"><h2>Your recovery, phase by phase</h2><p>Timelines vary by surgery, your surgeon's protocol and your progress. You move to the next phase when you meet its goals, not just when the calendar says so.</p>${phaseTable(c.ph)}</div></section>
-${howBlock}${whySolo}
+${howBlock}${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const stairs=`<div class="fig" aria-label="Recovery staircase from evaluation to back to life"><svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img">

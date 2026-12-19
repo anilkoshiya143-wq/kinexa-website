@@ -320,7 +320,7 @@ section.spec .sphase b{color:light-dark(#0B2A5C,#F2F5FA)}
 <div class="ctas"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Request an Appointment</a><a class="btn o" href="tel:+19727774104">Call (972) 777-4104</a></div></div><img class="heroimg" src="/assets/service-6.webp" alt="Physical therapist using manual therapy on a patient’s shoulder" width="367" height="227" fetchpriority="high"></div></section>
 <section class="band"><div class="wrap split"><div><h2>What it is</h2><p>Manual therapy uses your therapist’s hands to move stiff joints, release tight muscles and soft tissue, and guide motion. It is most effective when paired with exercise, so the motion you gain is the motion you keep.</p></div>
 <div class="note"><h3>What it includes</h3><ul class="checks"><li>Joint mobilization for stiff knees, hips, shoulders and spine</li><li>Soft-tissue work for tight or painful muscles</li><li>Graston Technique and IASTM</li><li>Mulligan mobilization with movement</li><li>Scar mobility after surgery</li><li>Always followed by exercise to lock in the gains</li></ul></div></div></section>
-<section class="band tint"><div class="wrap"><div class="whyres solo"><div class="whytxt"><p class="whyr rh1"><span class="rsh">Results</span> <span class="rot2"><span id="rotw">that you come for.</span></span><span class="rbar" id="rbar" aria-hidden="true"></span></p><p class="lede">Have you been given a quick evaluation, generic exercises, feel-good modalities, little hands-on work from your therapist, and told to come back if the pain continues? <b class="hnot">THAT IS NOT REAL PHYSICAL THERAPY.</b></p><p class="lede">Here, you get a comprehensive root-cause evaluation of your pain or movement problem, expert hands-on physical therapy with a Doctor of Physical Therapy, and evidence-based treatment backed by research, so you can actually see the light at the end of the tunnel.</p></div></div>
+<section class="band tint"><div class="wrap"><div class="whyres"><div class="whytxt"><p class="whyr rh1"><span class="rsh">Results</span> <span class="rot2"><span id="rotw">that you come for.</span></span><span class="rbar" id="rbar" aria-hidden="true"></span></p><p class="lede">Have you been given a quick evaluation, generic exercises, feel-good modalities, little hands-on work from your therapist, and told to come back if the pain continues? <b class="hnot">THAT IS NOT REAL PHYSICAL THERAPY.</b></p><p class="lede">Here, you get a comprehensive root-cause evaluation of your pain or movement problem, expert hands-on physical therapy with a Doctor of Physical Therapy, and evidence-based treatment backed by research, so you can actually see the light at the end of the tunnel.</p></div><div class="whyfig"><canvas class="walker" aria-hidden="true"></canvas><div class="whycard"><h3>Why choose Kinexa?</h3><ul><li>Doctor-level expertise</li><li>Orthopedic and post-surgical focus</li><li>Advanced, specialized techniques</li><li>Evidence-informed, always learning</li><li>Personal, hands-on care at every visit</li></ul><a class="btn y" href="/why-kinexa">See the Kinexa difference</a><button class="wback" type="button">↺ Watch again</button></div><button class="whint" type="button" aria-expanded="false"><span class="wt">Swipe</span><span class="wc">Click</span> to see why Kinexa <b aria-hidden="true">→</b></button></div></div>
 <div class="split">
  <div><h2>Why choose Kinexa?</h2><p>Expert care built around people, not a payment model. Kinexa combines doctor-level training, advanced techniques and hands-on care to help you get back to the life you had before pain, injury or surgery slowed you down.</p><a class="btn b" href="/why-kinexa">See the Kinexa difference</a></div>
  <div><ul class="checks"><li><b>Doctor-level expertise</b>Care led by a Doctor of Physical Therapy (A. T. Still University) with a master's degree in kinesiology, exercise and sport science (Wayne State University).</li><li><b>Orthopedic and post-surgical focus</b>From back pain and sports injuries to hip and knee replacement, your plan fits your condition, your goals and, after surgery, your surgeon's protocol.</li><li><b>Advanced, specialized techniques</b>Dry needling, cupping, Graston and IASTM, McKenzie Method, Mulligan mobilization, StimPod neuromodulation, vestibular rehab and LSVT BIG, all in one clinic.</li><li><b>Evidence-informed, always learning</b>Treatment guided by current research, continued training and your own examination findings, not a one-size-fits-all routine.</li><li><b>Personal, hands-on care at every visit</b>Every visit includes hands-on time with your Doctor of Physical Therapy. Your exercises are checked, adjusted and progressed as you improve.</li></ul><p style="margin-top:16px"><a href="/commitment-to-care">Read our Commitment to Care →</a></p></div></div></div></section><section class="band" style="padding-top:0"><div class="wrap"><p style="font-size:14px;color:var(--muted);max-width:none">This page is for general education and does not replace medical advice. If you have sudden severe symptoms, call 911. Insurance coverage and referral requirements vary; our team will verify yours when you schedule.</p></div></section></div></main>
@@ -565,7 +565,7 @@ const painPage=k=>{const c=pain[k];const lbl=k==='post-op'?'Surgeries we treat':
 <div class="note"><h3>${lbl}</h3><ul class="checks">${c.signs.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 <section class="band tint"><div class="wrap split"><div><h2>How we treat it</h2><p>Your first visit is a full evaluation with your Doctor of Physical Therapy. You leave with a diagnosis in plain words, a written plan and exercises to start right away.</p></div>
 <ul class="checks">${c.treat.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>
-${howBlock}${whySolo}
+${howBlock}${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const tech={
@@ -654,7 +654,7 @@ const techPage=k=>{const c=tech[k];return `
 <div class="ctas"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Request an Appointment</a><a class="btn o" href="tel:+19727774104">Call ${PHONE}</a></div></div>${heroArt(k)}</div></section>
 <section class="band"><div class="wrap split"><div><h2>What it is</h2><p>${c.what}</p></div>
 <div class="note"><h3>${c.faq?'Used for':'What it includes'}</h3><ul class="checks">${c.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
-${k==='gait-balance'?VSIT:''}${whySolo}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
+${k==='gait-balance'?VSIT:''}${whyBlock}${c.faq?`<section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>`:''}${disclaimer}`};
 const posts=[
 {id:'blog-plantar-fasciitis-guide',c:'Pain relief',d:'December 14, 2026',m:'8 min read',t:`Plantar Fasciitis: Causes of Heel Pain, Exercises and What Helps`,x:`Why the bottom of your heel hurts with your first steps, what helps, stretching and strengthening exercises, footwear tips and when to see a provider.`,b:`<style>
 .pfguide h2{margin:34px 0 10px}
@@ -1422,7 +1422,7 @@ const svcPage=k=>{const c=svc[k];return `
 <section class="band tint"><div class="wrap"><h2>What to expect</h2><ol class="journey" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${c.steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>
 ${c.extra||''}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Serving Plano and nearby communities</h2><p>${c.local}</p></div></section>
-${whySolo}
+${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const condPage=k=>{const c=cond[k];return `
@@ -1431,7 +1431,7 @@ const condPage=k=>{const c=cond[k];return `
 <section class="band"><div class="wrap split"><div><h2>Why rehab matters</h2><p>${c.what}</p></div>
 <div class="note"><h3>What you get at Kinexa</h3>${whyList(4)}</div></div></section>
 <section class="band tint"><div class="wrap"><h2>Your recovery, phase by phase</h2><p>Timelines vary by surgery, your surgeon's protocol and your progress. You move to the next phase when you meet its goals, not just when the calendar says so.</p>${phaseTable(c.ph)}</div></section>
-${howBlock}${whySolo}
+${howBlock}${whyBlock}
 <section class="band"><div class="wrap" style="max-width:900px"><h2>Frequently asked questions</h2>${faqHTML(c.faq)}</div></section>${disclaimer}`};
 
 const stairs=`<div class="fig" aria-label="Recovery staircase from evaluation to back to life"><svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img">
