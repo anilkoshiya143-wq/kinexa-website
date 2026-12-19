@@ -1,55 +1,107 @@
 /* Kinexa walking figure.
-   A side-view figure drawn from dots on a <canvas class="walker">, walking in
-   place on a moving ground line. Knees and hips glow yellow. Decorative only.
-   Every few seconds it dissolves into drifting dots and re-forms.
+   A 3D body drawn as a cloud of glowing scan-line dots on <canvas class="walker">,
+   walking in place, seen at a three-quarter angle. Every few seconds it dissolves
+   into drifting particles and re-forms. Decorative only.
    Pauses when off screen or when the tab is hidden; shows one still pose when
    the visitor prefers reduced motion. */
 (function () {
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var YEL = '255,208,7';
+  var BASE = '72,140,255', LIGHT = '190,220,255';
+  var YAW = 0.38, CAM = 5;               // view angle (radians) and camera distance (m)
 
-  function rgb(color) {
-    var m = String(color).match(/\d+(\.\d+)?/g);
-    return m ? m.slice(0, 3).join(',') : '0,85,192';
+  function hash(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  // Body parts: cross-section profile along the part's axis, [t, width (z), depth].
+  var PROF = {
+    torso: [[0, .13, .09], [.12, .165, .105], [.3, .16, .1], [.45, .14, .09], [.65, .16, .105], [.82, .19, .11], [.93, .17, .09], [1, .08, .06]],
+    neck: [[0, .05, .05], [1, .045, .045]],
+    head: null,
+    thigh: [[0, .085, .09], [.3, .08, .085], [1, .055, .055]],
+    shin: [[0, .052, .05], [.25, .058, .062], [1, .035, .038]],
+    foot: [[0, .035, .04], [.5, .046, .035], [1, .035, .02]],
+    upper: [[0, .05, .05], [1, .038, .038]],
+    fore: [[0, .037, .037], [1, .026, .024]],
+    hand: [[0, .028, .014], [1, .02, .01]]
+  };
+  var LEN = { torso: .62, neck: .1, head: .25, thigh: .44, shin: .43, foot: .22, upper: .29, fore: .26, hand: .09 };
+
+  function radii(name, t) {
+    if (name === 'head') { var s = Math.sqrt(Math.max(0, 1 - Math.pow(2 * t - 1, 2))); return [.082 * s, .1 * s]; }
+    var p = PROF[name];
+    for (var i = 1; i < p.length; i++) if (t <= p[i][0]) {
+      var f = (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]);
+      return [p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f, p[i - 1][2] + (p[i][2] - p[i - 1][2]) * f];
+    }
+    return [p[p.length - 1][1], p[p.length - 1][2]];
   }
 
-  // Joint positions for walk phase t, figure height H, hip at x=0.
-  function pose(t, H) {
-    var L1 = 0.245 * H, L2 = 0.245 * H, FOOT = 0.075 * H;
-    var TORSO = 0.29 * H, NECK = 0.045 * H, HEAD = 0.058 * H;
-    var UA = 0.15 * H, FA = 0.14 * H;
-    function leg(p) {
-      var th = 0.42 * Math.sin(p);
-      var kf = 0.1 + 0.85 * Math.pow(Math.max(0, Math.cos(p - 0.35)), 2);
-      var knee = [L1 * Math.sin(th), L1 * Math.cos(th)];
-      var sh = th - kf;
-      var ankle = [knee[0] + L2 * Math.sin(sh), knee[1] + L2 * Math.cos(sh)];
-      var fa = Math.max(-0.5, Math.min(0.6, sh * 0.6));
-      var toe = [ankle[0] + FOOT * Math.cos(fa), ankle[1] - FOOT * Math.sin(fa) * 0.4];
-      return { knee: knee, ankle: ankle, toe: toe };
+  // Sample each part once: rings across the axis, dots around each ring.
+  var PARTS = ['torso', 'neck', 'head', 'thighN', 'shinN', 'footN', 'thighF', 'shinF', 'footF',
+               'upperN', 'foreN', 'handN', 'upperF', 'foreF', 'handF'];
+  var SAMPLES = [];
+  (function build() {
+    var id = 0;
+    PARTS.forEach(function (part, pi) {
+      var name = part.replace(/[NF]$/, ''), rings = Math.max(3, Math.round(LEN[name] / 0.021));
+      for (var r = 0; r <= rings; r++) {
+        var t = r / rings, rr = radii(name, t);
+        var n = Math.max(3, Math.round(Math.PI * (rr[0] + rr[1]) / 0.017));
+        for (var k = 0; k < n; k++) {
+          var th = (k + (r % 2) * 0.5) / n * Math.PI * 2;
+          SAMPLES.push({ p: pi, t: t, c: Math.cos(th) * rr[1], s: Math.sin(th) * rr[0],
+            ring: r, ph: hash(id) * 6.28, hx: hash(id + 1) * 2 - 1, hy: hash(id + 2), hz: hash(id + 3) * 2 - 1,
+            hd: hash(id + 4) });
+          id += 5;
+        }
+      }
+    });
+  })();
+
+  // Joint positions (metres, y up, x forward, z toward viewer) for walk phase q.
+  function pose(q) {
+    function leg(a, z) {
+      var th = 0.4 * Math.sin(a);
+      var kf = 0.08 + 0.9 * Math.pow(Math.max(0, Math.cos(a - 0.35)), 2);
+      var hip = [0, 0, z];
+      var knee = [.44 * Math.sin(th), -.44 * Math.cos(th), z];
+      var s = th - kf;
+      var ankle = [knee[0] + .43 * Math.sin(s), knee[1] - .43 * Math.cos(s), z];
+      var fa = clamp(s * 0.7, -0.6, 0.35), cf = Math.cos(fa), sf = Math.sin(fa);
+      function rot(dx, dy) { return [ankle[0] + dx * cf - dy * sf, ankle[1] + dx * sf + dy * cf, z]; }
+      return { hip: hip, knee: knee, ankle: ankle, heel: rot(-.05, -.06), toe: rot(.17, -.065) };
     }
-    var lean = 0.06;
-    var sh = [TORSO * Math.sin(lean), -TORSO * Math.cos(lean)];
-    var neck = [sh[0] + NECK * 0.4, sh[1] - NECK];
-    var head = [neck[0] + HEAD * 0.25, neck[1] - HEAD];
-    function arm(p) {
-      var a = -0.38 * Math.sin(p);
-      var ef = 0.25 + 0.3 * Math.max(0, -Math.sin(p));
-      var el = [sh[0] + UA * Math.sin(a), sh[1] + UA * Math.cos(a)];
-      var fa = a + ef;
-      var wr = [el[0] + FA * Math.sin(fa), el[1] + FA * Math.cos(fa)];
-      return { el: el, wr: wr };
+    var N = leg(q, .09), F = leg(q + Math.PI, -.09);
+    var low = Math.min(N.heel[1], N.toe[1], F.heel[1], F.toe[1]);
+    var lean = 0.06 + 0.015 * Math.cos(2 * q);
+    var base = [0, -.06, 0], top = [.62 * Math.sin(lean), -.06 + .62 * Math.cos(lean), 0];
+    var S = [base[0] + (top[0] - base[0]) * .9, base[1] + (top[1] - base[1]) * .9, 0];
+    function arm(a, z) {
+      var sw = -0.36 * Math.sin(a), ef = 0.22 + 0.3 * Math.max(0, -Math.sin(a));
+      var sh = [S[0], S[1] - .02, z];
+      var el = [sh[0] + .29 * Math.sin(sw), sh[1] - .29 * Math.cos(sw), z];
+      var fa = sw + ef;
+      var wr = [el[0] + .26 * Math.sin(fa), el[1] - .26 * Math.cos(fa), z];
+      var hd = [wr[0] + .09 * Math.sin(fa + .1), wr[1] - .09 * Math.cos(fa + .1), z];
+      return { sh: sh, el: el, wr: wr, hd: hd };
     }
-    var near = leg(t), far = leg(t + Math.PI);
-    var lowest = Math.max(near.ankle[1], far.ankle[1], near.toe[1], far.toe[1]);
-    return { near: near, far: far, armNear: arm(t + Math.PI), armFar: arm(t),
-             sh: sh, neck: neck, head: head, headR: HEAD, lowest: lowest };
+    var aN = arm(q + Math.PI, .2), aF = arm(q, -.2);
+    var seg = [
+      [base, top], [[S[0], S[1] + .03, 0], [S[0] + .03, S[1] + .13, 0]],
+      [[S[0] + .03, S[1] + .11, 0], [S[0] + .05, S[1] + .36, 0]],
+      [N.hip, N.knee], [N.knee, N.ankle], [N.heel, N.toe],
+      [F.hip, F.knee], [F.knee, F.ankle], [F.heel, F.toe],
+      [aN.sh, aN.el], [aN.el, aN.wr], [aN.wr, aN.hd],
+      [aF.sh, aF.el], [aF.el, aF.wr], [aF.wr, aF.hd]
+    ];
+    return { seg: seg, lift: 0.035 - low };
   }
 
   function Walker(canvas) {
     this.c = canvas; this.x = canvas.getContext('2d');
-    this.t = 0.9; this.clock = 0; this.last = 0; this.visible = true; this.raf = 0;
-    this.ground = 0;
+    this.q = 0.9; this.clock = 0; this.last = 0; this.visible = true; this.raf = 0;
+    this.motes = [];
+    for (var i = 0; i < 70; i++) this.motes.push({ x: hash(i * 7 + 1), y: hash(i * 7 + 2), v: 0.01 + 0.03 * hash(i * 7 + 3), ph: hash(i * 7 + 4) * 6.28 });
     var self = this;
     this.resize = function () {
       var r = canvas.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
@@ -58,114 +110,105 @@
       self.d = d; self.w = r.width; self.h = r.height;
       if (reduced || !self.raf) self.draw();
     };
-    if (window.ResizeObserver) new ResizeObserver(this.resize).observe(canvas);
     this.resize();
+    if (window.ResizeObserver) new ResizeObserver(this.resize).observe(canvas);
+    else window.addEventListener('resize', this.resize);
     if (reduced) return;
-    if (window.IntersectionObserver) {
+    this.tick = function (now) {
+      self.raf = 0;
+      if (!self.visible || document.hidden) { self.last = 0; return; }
+      var dt = self.last ? Math.min(0.05, (now - self.last) / 1000) : 0;
+      self.last = now;
+      self.q += dt * 4.8;
+      self.clock += dt;
+      self.draw();
+      self.raf = requestAnimationFrame(self.tick);
+    };
+    this.start = function () { if (!self.raf) self.raf = requestAnimationFrame(self.tick); };
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        self.visible = es[0].isIntersecting; self.kick();
+        self.visible = es[0].isIntersecting;
+        if (self.visible) self.start();
       }).observe(canvas);
     }
-    document.addEventListener('visibilitychange', function () { self.kick(); });
-    this.kick();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) self.start(); });
+    this.start();
   }
 
-  Walker.prototype.kick = function () {
-    var self = this;
-    if (this.raf || !this.visible || document.hidden || !this.c.isConnected) return;
-    this.last = performance.now();
-    var step = function (now) {
-      self.raf = 0;
-      if (!self.visible || document.hidden || !self.c.isConnected) return;
-      var dt = Math.min(0.05, (now - self.last) / 1000); self.last = now;
-      self.t += dt * 5.4;            // about 0.85 strides per second
-      self.clock += dt;
-      self.ground += dt * 0.16;      // ground drifts back as the figure walks
-      self.draw();
-      self.raf = requestAnimationFrame(step);
-    };
-    this.raf = requestAnimationFrame(step);
-  };
-
   Walker.prototype.draw = function () {
-    var x = this.x, w = this.w, h = this.h, d = this.d;
-    if (!w || !h) return;
+    var x = this.x, d = this.d, W = this.w, H = this.h;
+    if (!W || !H) return;
     x.setTransform(d, 0, 0, d, 0, 0);
-    x.clearRect(0, 0, w, h);
-    var col = rgb(getComputedStyle(this.c).color);
-    var H = Math.min(h * 0.86, w * 1.5), gy = h * 0.93, cx = w * 0.5;
-    var p = pose(this.t, H), oy = gy - p.lowest, t = this.t;
-    var gap = Math.max(3, H / 95);
-    // Dissolve cycle (seconds): walk 6, break apart 1.6, drift 0.8, re-form 1.6.
-    var CYC = 10, c = this.clock % CYC, k = 0;
+    x.clearRect(0, 0, W, H);
+    var clock = this.clock, gy = H * 0.92, S = H * 0.8 / 1.8, cx = W * 0.5;
+    var cy = Math.cos(YAW), sy = Math.sin(YAW);
+
+    // Dissolve cycle (seconds): walk 7, break apart 1.6, drift 0.8, re-form 1.6.
+    var c = clock % 11, k = 0;
     if (!reduced) {
-      if (c > 6 && c <= 7.6) k = (c - 6) / 1.6;
-      else if (c > 7.6 && c <= 8.4) k = 1;
-      else if (c > 8.4) k = 1 - (c - 8.4) / 1.6;
+      if (c > 7 && c <= 8.6) k = (c - 7) / 1.6;
+      else if (c > 8.6 && c <= 9.4) k = 1;
+      else if (c > 9.4) k = 1 - (c - 9.4) / 1.6;
     }
-    k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;  // ease in-out
-    var idx = 0, clock = this.clock;
-    function hash(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
-    // A figure dot: pulled away from its place as k rises, then back.
-    function fdot(px, py, r, a, c2) {
-      var i = idx++;
+    k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+
+    x.globalCompositeOperation = 'lighter';
+
+    // Floating motes.
+    for (var m = 0; m < this.motes.length; m++) {
+      var mo = this.motes[m], my = ((mo.y - clock * mo.v) % 1 + 1) % 1;
+      x.fillStyle = 'rgba(' + BASE + ',' + (0.12 + 0.12 * Math.sin(clock * 1.5 + mo.ph)).toFixed(3) + ')';
+      x.fillRect(mo.x * W, my * H, 1.4, 1.4);
+    }
+
+    // Flowing streams near the floor, and floor dots sliding back under the feet.
+    for (var l = 0; l < 3; l++) {
+      for (var px = 0; px < W; px += 3) {
+        var wy = gy - 4 + l * 7 + Math.sin(px * 0.011 + clock * (0.7 + l * 0.2) + l * 2) * (8 + l * 3);
+        var fade = Math.sin(Math.PI * px / W);
+        x.fillStyle = 'rgba(' + BASE + ',' + (0.16 * fade).toFixed(3) + ')';
+        x.fillRect(px, wy, 1.2, 1.2);
+      }
+    }
+    var step = 0.12 * S, off = ((this.q / (2 * Math.PI)) * 1.3 * S) % step;
+    for (var gx = -off; gx < W; gx += step) {
+      var gf = Math.sin(Math.PI * clamp(gx / W, 0, 1));
+      x.fillStyle = 'rgba(' + BASE + ',' + (0.3 * gf).toFixed(3) + ')';
+      x.fillRect(gx, gy, 2, 1.2);
+    }
+
+    // The body.
+    var P = pose(this.q), seg = P.seg, lift = P.lift;
+    var lo = [], hi = [];
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var sm = SAMPLES[i], A = seg[sm.p][0], B = seg[sm.p][1];
+      var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+      var ul = Math.sqrt(ux * ux + uy * uy) || 1;
+      var vx = -uy / ul, vy = ux / ul;   // across the part, in the walking plane
+      var X = A[0] + ux * sm.t + vx * sm.c;
+      var Y = A[1] + uy * sm.t + vy * sm.c + lift;
+      var Z = A[2] + uz * sm.t + sm.s;
       if (k > 0.001) {
-        var ang = hash(i) * 6.2832, dist = (0.08 + 0.42 * hash(i + 99)) * H * k;
-        px += Math.cos(ang) * dist + Math.sin(clock * 1.7 + i) * gap * k;
-        py += Math.sin(ang) * dist * 0.6 - 0.12 * H * k * hash(i + 7) + Math.cos(clock * 1.3 + i) * gap * k;
-        a *= 1 - 0.55 * k;
+        var dist = (0.12 + 0.55 * sm.hd) * k;
+        X += sm.hx * dist + Math.sin(clock * 1.7 + sm.ph) * 0.03 * k;
+        Y += (sm.hy - 0.2) * dist * 0.8 + 0.25 * k * sm.hd + Math.cos(clock * 1.3 + sm.ph) * 0.03 * k;
+        Z += sm.hz * dist;
       }
-      dot(px, py, r, a, c2);
+      var Xr = X * cy - Z * sy, Zr = X * sy + Z * cy;
+      var sc = S * CAM / (CAM - Zr);
+      var sx = cx + Xr * sc, syy = gy - Y * sc;
+      var depth = clamp((Zr + 0.25) / 0.5, 0, 1);
+      var a = (0.18 + 0.7 * depth) * (0.75 + 0.25 * Math.sin(clock * 3 + sm.ring * 0.9 + sm.ph * 0.3));
+      a *= 1 - 0.45 * k;
+      (depth > 0.62 && k < 0.6 ? hi : lo).push(sx, syy, a);
     }
-
-    function dot(px, py, r, a, c) {
-      x.fillStyle = 'rgba(' + (c || col) + ',' + a + ')';
-      x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill();
-    }
-    function bone(a, b, alpha, seed) {
-      var ax = cx + a[0], ay = oy + a[1], bx = cx + b[0], by = oy + b[1];
-      var len = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.round(len / gap));
-      for (var i = 0; i <= n; i++) {
-        var f = i / n, s = Math.sin(seed * 12.9 + i * 1.7 + t * 1.3);
-        fdot(ax + (bx - ax) * f, ay + (by - ay) * f, 1.1 + 0.6 * (s + 1) / 2, alpha * (0.55 + 0.45 * s * s));
-      }
-    }
-    function glow(pt, alpha) {
-      alpha *= 1 - k;
-      if (alpha < 0.01) return;
-      var px = cx + pt[0], py = oy + pt[1];
-      var g = x.createRadialGradient(px, py, 0, px, py, gap * 2.6);
-      g.addColorStop(0, 'rgba(' + YEL + ',' + alpha + ')'); g.addColorStop(1, 'rgba(' + YEL + ',0)');
-      x.fillStyle = g; x.beginPath(); x.arc(px, py, gap * 2.6, 0, 6.2832); x.fill();
-      dot(px, py, 2.2, Math.min(1, alpha + 0.2), YEL);
-    }
-
-    // Ground: dotted line drifting backward, fading at the ends.
-    var step = gap * 2.2, off = (this.ground * H) % step;
-    for (var gx = -off; gx < w; gx += step) {
-      var e = Math.min(1, Math.min(gx, w - gx) / (w * 0.25));
-      if (e > 0) dot(gx, gy + 3, 1.2, 0.35 * e);
-    }
-    // Shadow under the figure.
-    x.fillStyle = 'rgba(' + col + ',' + (0.08 * (1 - k)) + ')';
-    x.beginPath(); x.ellipse(cx, gy + 4, H * 0.16, H * 0.018, 0, 0, 6.2832); x.fill();
-
-    var hip = [0, 0];
-    // Far side first, dimmer, for depth.
-    bone(p.sh, p.armFar.el, 0.35, 1); bone(p.armFar.el, p.armFar.wr, 0.35, 2);
-    bone(hip, p.far.knee, 0.35, 3); bone(p.far.knee, p.far.ankle, 0.35, 4); bone(p.far.ankle, p.far.toe, 0.35, 5);
-    glow(p.far.knee, 0.18);
-    // Body.
-    bone(hip, p.sh, 0.95, 6); bone(p.sh, p.neck, 0.95, 7);
-    var hr = p.headR, hx = cx + p.head[0], hy = oy + p.head[1], hn = Math.round((6.2832 * hr) / gap);
-    for (var i = 0; i < hn; i++) {
-      var an = (i / hn) * 6.2832, s = Math.sin(i * 2.3 + t * 1.3);
-      fdot(hx + hr * Math.cos(an), hy + hr * Math.sin(an), 1.3, 0.6 + 0.35 * s * s);
-    }
-    // Near side.
-    bone(hip, p.near.knee, 1, 8); bone(p.near.knee, p.near.ankle, 1, 9); bone(p.near.ankle, p.near.toe, 1, 10);
-    bone(p.sh, p.armNear.el, 1, 11); bone(p.armNear.el, p.armNear.wr, 1, 12);
-    glow(hip, 0.5); glow(p.near.knee, 0.55);
+    var sz = 1.25;
+    x.fillStyle = 'rgb(' + BASE + ')';
+    for (i = 0; i < lo.length; i += 3) { x.globalAlpha = lo[i + 2]; x.fillRect(lo[i], lo[i + 1], sz, sz); }
+    x.fillStyle = 'rgb(' + LIGHT + ')';
+    for (i = 0; i < hi.length; i += 3) { x.globalAlpha = hi[i + 2]; x.fillRect(hi[i], hi[i + 1], sz, sz); }
+    x.globalAlpha = 1;
+    x.globalCompositeOperation = 'source-over';
   };
 
   function init() {
