@@ -52,7 +52,8 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(28px,3.4vw,
 p{margin:0 0 1em;max-width:68ch}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.tint{background:var(--tint)}.blueband{background:var(--blue);color:#fff}.blueband a{color:#fff}
+.tint{background:var(--tint)}
+.hql{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;font-weight:600;font-size:16px}.hql a{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:6px 0}.blueband{background:var(--blue);color:#fff}.blueband a{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 17px "Outfit",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 a.btn.y,.btn.y{background:var(--yel);color:#1d1d1d}a.btn.b,.btn.b{background:var(--blue);color:#fff}a.btn.o,.btn.o{border-color:currentColor;color:inherit;background:transparent}.hero a.btn.o,.blueband a.btn.o{color:#fff}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -296,7 +297,7 @@ section.spec .sphase b{color:light-dark(#0B2A5C,#F2F5FA)}
   <div class="dd"><button aria-expanded="false">What We Treat</button><div class="menu mega">
    <div><p class="mh">Pain &amp; injuries</p><a href="/orthopedic-pt">Orthopedic Physical Therapy</a><a href="/back-pain">Back Pain &amp; Sciatica</a><a href="/neck-pain">Neck Pain</a><a href="/shoulder-pain">Shoulder Pain</a><a href="/knee-pain">Knee Pain</a><a href="/hip-pain">Hip Pain</a><a href="/foot-ankle">Foot &amp; Ankle Pain</a><a href="/arthritis">Arthritis</a></div>
    <div><p class="mh">Injury &amp; function</p><a href="/sports-injuries">Sports Injuries</a><a href="/balance-falls">Balance &amp; Fall Prevention</a><a href="/vestibular-rehab">Dizziness &amp; Vertigo</a><a href="/headaches">Headaches</a><a href="/parkinsons-lsvt-big">Parkinson's / LSVT BIG</a><a href="/pregnancy-postpartum">Pregnancy &amp; Postpartum</a><a href="/work-injuries">Workers' Compensation</a><a href="/auto-accident">Auto Accident Injuries</a></div>
-   <div><p class="mh">Surgical rehab</p><a href="/knee-replacement">Total Knee Replacement</a><a href="/hip-replacement">Total Hip Replacement</a><a href="/partial-knee">Partial Knee &amp; Revision</a><a href="/acl-rehab">ACL Reconstruction</a><a href="/meniscus">Meniscus Repair</a><a href="/post-op">Other Post-Surgical Rehab</a><a href="/prehab">Prehab Before Surgery</a><a href="/what-we-treat" style="font-weight:700;color:var(--blue)">See all conditions →</a></div>
+   <div><p class="mh">Surgical rehab</p><a href="/knee-replacement">Knee Replacement Rehab</a><a href="/hip-replacement">Hip Replacement Rehab</a><a href="/partial-knee">Partial Knee &amp; Revision</a><a href="/acl-rehab">ACL Reconstruction</a><a href="/meniscus">Meniscus Repair</a><a href="/post-op">Other Post-Surgical Rehab</a><a href="/prehab">Prehab Before Surgery</a><a href="/what-we-treat" style="font-weight:700;color:var(--blue)">See all conditions →</a></div>
   </div></div>
   <div class="dd"><button aria-expanded="false">How We Treat</button><div class="menu mega mega3" style="min-width:min(820px,94vw);grid-template-columns:repeat(3,minmax(0,1fr))">
    <div><p class="mh">Hands-on &amp; specialty</p><a href="/dry-needling">Dry Needling</a><a href="/cupping">Cupping</a><a href="/graston-iastm">Graston &amp; IASTM</a><a href="/neuromodulation">Neuromodulation (StimPod)</a><a href="/kinesiology-taping">Kinesiology Taping</a><a href="/manual-therapy">Manual Therapy</a><a href="/mckenzie-method">McKenzie Method (MDT)</a><a href="/mulligan-mobilization">Mulligan Mobilization</a><a href="/spinal-manipulation">Spinal Manipulation</a><a href="/precision-stretch-therapy">Precision Stretch Therapy</a><a href="/muscle-energy-techniques">Muscle Energy Techniques</a><a href="/vestibular-rehab">Vertigo &amp; Vestibular Rehab</a></div>
@@ -305,7 +306,7 @@ section.spec .sphase b{color:light-dark(#0B2A5C,#F2F5FA)}
   </div></div>
   <a class="navlink" href="/why-kinexa">Why Kinexa</a>
   <div class="dd"><button aria-expanded="false">Patient Info</button><div class="menu">
-   <a href="/contact">Request Appointment</a><a href="/patient-resources">Patient Resources</a><a href="/insurance">Insurance, Pricing &amp; Billing</a><a href="/faq">FAQ</a><a href="/news">News &amp; Blog</a><a href="/testimonials">Patient Reviews</a><a href="/areas-served">Areas Served</a></div></div>
+   <a href="/contact">Request Appointment</a><a href="/patient-resources">Patient Resources</a><a href="/insurance">Insurance &amp; Pricing</a><a href="/faq">FAQ</a><a href="/news">News &amp; Blog</a><a href="/testimonials">Patient Reviews</a><a href="/areas-served">Areas Served</a></div></div>
   <div class="dd"><button aria-expanded="false">About</button><div class="menu"><a href="/about">About Us</a><a href="/team">Our Team</a><a href="/commitment-to-care">Commitment to Care</a><a href="/careers">Careers</a></div></div>
   <a class="navlink" href="/physicians">For Physicians</a>
   <a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener" style="margin-left:8px">Book an Evaluation</a>
@@ -384,7 +385,7 @@ section.spec .sphase b{color:light-dark(#0B2A5C,#F2F5FA)}
 <footer><div class="wrap">
  <div class="cols">
   <div><img src="/assets/logo.webp" alt="Kinexa Physical Therapy" width="226" height="96"><p style="margin-top:12px">Expert, hands-on physical therapy with a Doctor of Physical Therapy for pain, injuries and recovery after surgery.</p></div>
-  <div><h4>What We Treat</h4><a href="/what-we-treat">All Conditions</a><a href="/back-pain">Back Pain &amp; Sciatica</a><a href="/neck-pain">Neck Pain</a><a href="/shoulder-pain">Shoulder Pain</a><a href="/sports-injuries">Sports Injuries</a><a href="/arthritis">Arthritis</a><a href="/pregnancy-postpartum">Pregnancy &amp; Postpartum</a><a href="/knee-replacement">Knee Replacement</a><a href="/hip-replacement">Hip Replacement</a></div>
+  <div><h4>What We Treat</h4><a href="/what-we-treat">All Conditions</a><a href="/back-pain">Back Pain &amp; Sciatica</a><a href="/neck-pain">Neck Pain</a><a href="/shoulder-pain">Shoulder Pain</a><a href="/sports-injuries">Sports Injuries</a><a href="/arthritis">Arthritis</a><a href="/pregnancy-postpartum">Pregnancy &amp; Postpartum</a><a href="/knee-replacement">Knee Replacement Rehab</a><a href="/hip-replacement">Hip Replacement Rehab</a></div>
   <div><h4>Patients</h4><a href="/patient-resources">Patient Resources</a><a href="/news">News &amp; Blog</a><a href="/testimonials">Patient Reviews</a><a href="/team">Our Team</a><a href="/careers">Careers</a><a href="/how-we-treat">How We Treat</a><a href="/why-kinexa">Why Kinexa</a><a href="/insurance">Insurance &amp; Pricing</a><a href="/faq">FAQ</a><a href="/contact">Request Appointment</a></div>
   <div><h4>Contact</h4><a href="tel:+19727774104">(972) 777-4104</a><span style="display:block;padding:4px 0">Fax (945) 348-4555</span><a href="mailto:info@kinexaphysicaltherapy.com">info@kinexaphysicaltherapy.com</a><span style="display:block;padding:4px 0">1905 W 15th St #106, Plano, TX 75075</span></div>
  </div>
@@ -1453,6 +1454,7 @@ home:()=>`
  <p class="lede hpain">Have you been given a quick evaluation, generic exercises, feel-good modalities, little hands-on work from your therapist, and told to come back if the pain continues? <b class="hnot">THAT IS NOT REAL PHYSICAL THERAPY.</b></p>
  <p class="lede">Here, you get a comprehensive root-cause evaluation of your pain or movement problem, expert hands-on physical therapy with a Doctor of Physical Therapy, and evidence-based treatment backed by research, so you can actually see the light at the end of the tunnel.</p>
  <div class="ctas"><a class="btn y" href="https://kinexapt.janeapp.com" target="_blank" rel="noopener">Book an Evaluation</a><a class="btn o" href="tel:+19727774104">Call ${PHONE}</a></div>
+ <div class="hql"><a href="#knee-replacement">Knee Replacement Rehab</a><a href="#hip-replacement">Hip Replacement Rehab</a><a href="#insurance">Insurance &amp; Pricing</a><a href="#contact">Request Appointment</a></div>
 </div></div></section>
 <div class="marq" aria-label="Why patients choose Kinexa"><div class="mtrack">${[0,1].map(r=>`<ul${r?' aria-hidden="true"':''}>${MARQ.map(t=>`<li><span class="mck">✓</span>${t}</li><li class="msep" aria-hidden="true">★</li>`).join('')}</ul>`).join('')}</div></div>
 <section class="band spec"><div class="wrap">
@@ -1811,7 +1813,7 @@ home:['Physical Therapy in Plano, TX | In-Clinic & In-Home | Kinexa','In-clinic 
 'athletico-physical-therapy-alternative':['Athletico Physical Therapy Alternative in Plano | Kinexa PT','Considering Athletico? Kinexa in Plano offers one-on-one visits with a Doctor of Physical Therapy, in-home care 7 days a week and a free 15-minute consult.'],
 'why-kinexa':['Why Choose Kinexa Physical Therapy | Plano, TX','Expert, evidence-informed physical therapy in Plano led by a Doctor of Physical Therapy, with hands-on care at every visit and in-home visits available.'],
 'in-home-pt':['In-Home & In-Clinic Physical Therapy in Plano | Kinexa',"Home visits when getting to the clinic isn't safe yet, plus one-on-one care at our Plano clinic. Your Doctor of Physical Therapy, in clinic or at home."],
-insurance:['Insurance, Pricing & Billing | Kinexa Physical Therapy Plano',"We check your benefits before your first visit and tell you what you'll pay. Insurance and self-pay options at Kinexa Physical Therapy in Plano, TX."],
+insurance:['Insurance & Pricing | Kinexa Physical Therapy, Plano TX',"We check your benefits before your first visit and tell you what you'll pay. Insurance and self-pay options at Kinexa Physical Therapy in Plano, TX."],
 physicians:['Refer a Patient | Kinexa Physical Therapy, Plano TX','Refer post-surgical and orthopedic patients to Kinexa in Plano, TX. We follow your protocol and send concise updates. Fax referrals to (945) 348-4555.'],
 about:['About Kinexa Physical Therapy | Results-First PT in Plano, TX','Why Kinexa exists: one-on-one, hands-on care with a Doctor of Physical Therapy every visit, and measurable results, even when insurance is paying.'],
 faq:['Physical Therapy FAQ | Kinexa Physical Therapy, Plano TX','Answers about first visits, visit length, referrals, insurance and in-home physical therapy at Kinexa in Plano, TX. Call (972) 777-4104.'],
@@ -1826,9 +1828,10 @@ testimonials:['Patient Reviews | Kinexa Physical Therapy, Plano TX','Read what p
 'commitment-to-care':['Our Commitment to Care | Kinexa Physical Therapy Plano','Your time, concerns and goals matter. How Kinexa Physical Therapy in Plano makes every visit purposeful.'],
 'what-we-treat':['Conditions We Treat | Physical Therapy in Plano, TX | Kinexa','Physical therapy in Plano, TX for joint replacement and surgical rehab, back and neck pain, sports injuries, arthritis, vertigo, Parkinson\'s and pregnancy care.'],
 'not-found':['Page Not Found | Kinexa Physical Therapy','Sorry, we couldn\'t find that page. Visit Kinexa Physical Therapy in Plano, TX or call (972) 777-4104.'],
-contact:['Contact Us | Kinexa Physical Therapy, Plano TX','Contact Kinexa Physical Therapy at 1905 W 15th St #106, Plano, TX 75075. Call (972) 777-4104, book online, or ask about in-home visits.'],
+contact:['Request Appointment | Kinexa Physical Therapy, Plano TX','Contact Kinexa Physical Therapy at 1905 W 15th St #106, Plano, TX 75075. Call (972) 777-4104, book online, or ask about in-home visits.'],
 'back-pain':['Back Pain & Sciatica Treatment in Plano | Kinexa PT'],
 'knee-replacement':['Knee Replacement Rehab in Plano, TX | Kinexa PT'],
+'hip-replacement':['Hip Replacement Rehab in Plano, TX | Kinexa PT'],
 'blog-pregnancy-prenatal-postpartum':['Pregnancy & Postpartum Physical Therapy Guide | Kinexa'],
 'blog-plantar-fasciitis-guide':['Plantar Fasciitis: Heel Pain Relief & Exercises | Kinexa','Why your heel hurts with your first steps, what helps, stretching and strengthening exercises, and footwear tips. Kinexa Physical Therapy, Plano, TX.'],
 'blog-neck-pain-guide':['Neck Pain: Causes, Relief & Exercises | Kinexa','Why your neck hurts, what helps in the first few days, gentle exercises, desk and sleep tips, and warning signs. Kinexa Physical Therapy, Plano, TX.'],
