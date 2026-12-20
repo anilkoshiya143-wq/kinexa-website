@@ -21,6 +21,8 @@ add(`Hi! I can help with booking, insurance, hours and services. Call <a href="t
 document.getElementById('kxBtn').onclick=()=>{box.classList.toggle('open');if(box.classList.contains('open'))setTimeout(()=>document.getElementById('kxIn').focus(),50);try{gtag('event','chat_open')}catch(e){}};document.addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('open')});
 document.getElementById('kxClose').onclick=()=>box.classList.remove('open');
 document.getElementById('kxBack').onclick=()=>{lead.classList.remove('open');box.classList.remove('booking')};
+document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||box.contains(a))return;const txt=(a.textContent||'').trim().toLowerCase();if(/request an appointment|request appointment/.test(txt)){e.preventDefault();box.classList.add('open','booking');lead.classList.add('open');add(`Request an appointment — add your name and phone below and we'll call you back. Email is optional.`);setTimeout(()=>{const n=lead.querySelector('[name=name]');n&&n.focus()},50)}});
+
 function answer(q){q=q.toLowerCase();add(q,true);
  if(!/sudden|new weakness|face droop|slurred/.test(q)&&/(stroke|parkinson).*(rehab|therapy|recovery|exercise)|rehab.*(stroke|parkinson)|after.*stroke|post.?stroke|stroke survivor|history of stroke/.test(q)){add(`Yes — neurological rehab one-on-one, including LSVT BIG-based Parkinson's rehab and post-stroke strength, balance, gait and functional training. Tap Book appointment or call ${PHONE}.`);return}
  if(/emergency contact/.test(q)){add(`Clinic phone is ${PHONE}. For a medical emergency call 911.`);return}
