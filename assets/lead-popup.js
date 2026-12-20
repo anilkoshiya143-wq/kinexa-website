@@ -86,6 +86,7 @@
   function open() {
     if (shown || document.querySelector('.kxl-back')) return;
     if (document.querySelector('dialog[open], [aria-modal="true"]')) { setTimeout(open, 10000); return; }
+    if (document.querySelector('#kxBox.open')) { setTimeout(open, 30000); return; } // don't compete with open chat
     shown = true;
     var st = el('style', {}); st.textContent = CSS; document.head.appendChild(st);
     var prevFocus = document.activeElement;
