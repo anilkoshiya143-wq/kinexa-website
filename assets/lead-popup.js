@@ -2,7 +2,7 @@
    Opens after a visitor has spent 60 seconds (visible tab time, counted
    across pages), or on computers when the mouse heads to close the tab.
    Closed: hidden for 7 days. Submitted: never
-   shown again on that device. Submissions are emailed via Web3Forms. */
+   shown again on that device. Submissions are emailed via Web3Forms. */ (function(){if(document.getElementById('kx-select-fix'))return;var s=document.createElement('style');s.id='kx-select-fix';s.textContent='#kxBox select,[id^="kx"] select{color:#111!important;background:#fff!important;-webkit-text-fill-color:#111!important;opacity:1!important;font-size:16px!important;line-height:normal!important;padding:12px 36px 12px 12px!important;height:auto!important;min-height:48px!important;appearance:auto!important;-webkit-appearance:menulist!important}#kxBox select option,[id^="kx"] select option{color:#111!important;background:#fff!important}';(document.head||document.documentElement).appendChild(s);})();
 (function () {
   var ACCESS_KEY = 'fd62606a-731f-4b93-a3fe-a24d7db3a60b';
   var DELAY_MS = 60000;
