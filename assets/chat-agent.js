@@ -1,0 +1,37 @@
+(()=>{if(window.__kinexaChat)return;window.__kinexaChat=1;
+const PHONE='(972) 777-4104',JANE='https://kinexapt.janeapp.com';
+const css=`#kxBtn{position:fixed;right:16px;bottom:76px;z-index:9999;background:#0b3d91;color:#fff;border:2px solid #d4af37;border-radius:999px;padding:12px 18px;font:600 15px system-ui;box-shadow:0 8px 24px #0004;cursor:pointer}
+#kxBox{position:fixed;right:16px;bottom:132px;z-index:9999;width:min(360px,calc(100vw - 32px));max-height:70vh;display:none;flex-direction:column;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 16px 48px #0005;overflow:hidden;font:15px system-ui}
+#kxBox.open{display:flex}#kxHead{background:#0b3d91;color:#fff;padding:14px 16px;font-weight:700}#kxHead small{display:block;font-weight:400;opacity:.9}
+#kxMsgs{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:8px}.kxM{background:#eef3fb;padding:9px 11px;border-radius:12px;max-width:90%}.kxU{align-self:flex-end;background:#fff3cd}
+.kxQ{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}.kxQ button{border:1px solid #0b3d91;color:#0b3d91;background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer}
+#kxForm{border-top:1px solid #ddd;padding:10px;display:flex;gap:6px}#kxIn{flex:1;padding:10px;border:1px solid #bbb;border-radius:10px}#kxForm button{background:#d4af37;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.kxLead{display:none;flex-direction:column;gap:8px;padding:12px;border-top:1px solid #ddd}.kxLead.open{display:flex}.kxLead input,.kxLead select{padding:10px;border:1px solid #bbb;border-radius:10px}.kxLead button{background:#0b3d91;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+@media(min-width:768px){#kxBtn{bottom:20px}#kxBox{bottom:76px}}`;
+const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+document.body.insertAdjacentHTML('beforeend',`<button id="kxBtn" aria-label="Chat with Kinexa">💬 Chat / Book</button>
+<div id="kxBox" role="dialog" aria-label="Kinexa chat"><div id="kxHead">Kinexa Physical Therapy<small>Ask a question or request an appointment</small></div>
+<div id="kxMsgs"></div><div class="kxQ">${['Book appointment','Insurance?','Hours & location','Services','In-home PT?','Free consultation'].map(q=>`<button>${q}</button>`).join('')}</div>
+<form class="kxLead" id="kxLead"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone (with area code)" required><select name="area"><option>Knee</option><option>Hip</option><option>Shoulder</option><option>Back / neck</option><option>Balance / vertigo</option><option>Other</option></select><select name="setting"><option>Clinic</option><option>In-home</option></select><label><input type="checkbox" name="ok" required> General booking request only — no medical details.</label><button>Request callback</button><div id="kxLeadMsg"></div></form>
+<form id="kxForm"><input id="kxIn" placeholder="Type your question…" autocomplete="off"><button>Send</button></form></div>`);
+const box=document.getElementById('kxBox'),msgs=document.getElementById('kxMsgs'),lead=document.getElementById('kxLead');
+const add=(t,u)=>{const d=document.createElement('div');d.className='kxM'+(u?' kxU':'');d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+add(`Hi! I can help with booking, insurance, hours and services. Call <a href="tel:+19727774104">${PHONE}</a> anytime.`);
+document.getElementById('kxBtn').onclick=()=>{box.classList.toggle('open');try{gtag('event','chat_open')}catch(e){}};
+function answer(q){q=q.toLowerCase();add(q,true);
+ if(/book|appointment|schedule|callback|consult/.test(q)){lead.classList.add('open');add(`Great — add your name and phone below and we'll call you back. Or <a href="${JANE}" target="_blank" rel="noopener">book online on Jane</a>.`);return}
+ if(/insurance|medicare|bcbs|blue|united|uhc|cost|price|pay/.test(q)){add(`We're in network with Medicare, Blue Cross Blue Shield of Texas and UnitedHealthcare, and offer self-pay. Call ${PHONE} and we'll verify your benefits before your first visit.`);return}
+ if(/hour|open|location|address|where|when/.test(q)){add(`Suite 106, 1905 W 15th St, Plano, TX 75075. Mon–Fri 7 AM–7 PM, same-day appointments available including weekends.`);return}
+ if(/home|house|drive/.test(q)){add(`Yes — courtesy in-home PT if you can't drive, billed as outpatient PT, then continue in clinic with the same therapist.`);return}
+ if(/referral|doctor.*order/.test(q)){add(`No referral needed to start in most cases. Call ${PHONE} and we'll check your plan.`);return}
+ if(/service|treat|knee|hip|shoulder|back|neck|sport|balance|vertigo|parkinson/.test(q)){add(`One-on-one care with Dr. Koshiya, DPT: knee/hip replacement and post-surgical rehab, back/neck/shoulder pain, sports injuries, balance, vertigo and Parkinson's LSVT BIG. Free 15-minute consultation available.`);return}
+ add(`I can help with booking, insurance, hours, location and services — or call us at <a href="tel:+19727774104">${PHONE}</a>.`)}
+document.querySelectorAll('.kxQ button').forEach(b=>b.onclick=()=>answer(b.textContent));
+document.getElementById('kxForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('kxIn');if(i.value.trim())answer(i.value.trim());i.value=''};
+lead.onsubmit=e=>{e.preventDefault();const f=lead,m=document.getElementById('kxLeadMsg'),nm=f.name.value.trim(),ph=f.phone.value.trim();
+ if(!nm||ph.replace(/\D/g,'').length<10){m.textContent='Please add name + phone with area code.';return}
+ m.textContent='Sending…';
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'fd62606a-731f-4b93-a3fe-a24d7db3a60b',subject:'Chat appointment request: '+nm,from_name:'Kinexa website chat',name:nm,phone:ph,'Where does it hurt':f.area.value,'Preferred setting':f.setting.value,Page:location.href})})
+ .then(r=>r.json()).then(j=>{if(!j.success)throw 0;m.textContent=`Thank you, ${nm.split(' ')[0]}! We'll call you back. Need us sooner? ${PHONE}`;try{gtag('event','chat_lead');gtag('event','generate_lead',{method:'chat'})}catch(e){}f.reset()})
+ .catch(()=>{m.innerHTML=`Didn't go through — please call <a href="tel:+19727774104">${PHONE}</a>.`})};
+})();

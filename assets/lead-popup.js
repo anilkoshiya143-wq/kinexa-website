@@ -178,3 +178,5 @@
   // For testing: add ?leadpopup to any page URL to open it right away.
   if (/[?&]leadpopup\b/.test(location.search)) { stop(); setTimeout(open, 300); }
 })();
+
+;(()=>{const s=document.createElement("script");s.src="/assets/chat-agent.js";s.defer=true;document.body.appendChild(s)})();
