@@ -24,7 +24,14 @@ function answer(q){q=q.toLowerCase();add(q,true);
  if(/hour|open|location|address|where|when/.test(q)){add(`Suite 106, 1905 W 15th St, Plano, TX 75075. Mon–Fri 7 AM–7 PM, same-day appointments available including weekends.`);return}
  if(/home|house|drive/.test(q)){add(`Yes — courtesy in-home PT if you can't drive, billed as outpatient PT, then continue in clinic with the same therapist.`);return}
  if(/referral|doctor.*order/.test(q)){add(`No referral needed to start in most cases. Call ${PHONE} and we'll check your plan.`);return}
- if(/service|treat|knee|hip|shoulder|back|neck|sport|balance|vertigo|parkinson/.test(q)){add(`One-on-one care with Dr. Koshiya, DPT: knee/hip replacement and post-surgical rehab, back/neck/shoulder pain, sports injuries, balance, vertigo and Parkinson's LSVT BIG. Free 15-minute consultation available.`);return}
+ if(/back|sciatica|disc/.test(q)){add(`Yes, we treat back pain and sciatica one-on-one — assessment first, then manual therapy, McKenzie-based exercise and a home program. No referral needed to start. Want me to book a free 15-minute consultation? Tap Book appointment.`);return}
+ if(/neck|headache/.test(q)){add(`Yes, we treat neck pain one-on-one with manual therapy and targeted exercise. Want a free 15-minute consultation? Tap Book appointment.`);return}
+ if(/knee/.test(q)){add(`Yes — knee pain and knee replacement rehab is a specialty: strength, bending/straightening, walking and stairs, one-on-one with Dr. Koshiya. Tap Book appointment to start.`);return}
+ if(/hip/.test(q)){add(`Yes — hip pain and hip replacement rehab, including in-home PT after surgery until you can drive, then clinic with the same therapist. Tap Book appointment.`);return}
+ if(/shoulder|rotator|frozen/.test(q)){add(`Yes, we treat shoulder pain, rotator cuff and frozen shoulder one-on-one. Tap Book appointment for a free 15-minute consultation.`);return}
+ if(/balance|fall|vertigo|dizz/.test(q)){add(`Yes — balance/fall prevention and vestibular (vertigo) rehab. Tap Book appointment or call ${PHONE}.`);return}
+ if(/parkinson/.test(q)){add(`Yes — LSVT BIG-based Parkinson's rehab, one-on-one. Tap Book appointment to talk first.`);return}
+ if(/service|treat|sport/.test(q)){add(`One-on-one care with Dr. Koshiya, DPT: knee/hip replacement and post-surgical rehab, back/neck/shoulder pain, sports injuries, balance, vertigo and Parkinson's LSVT BIG. Free 15-minute consultation available.`);return}
  add(`I can help with booking, insurance, hours, location and services — or call us at <a href="tel:+19727774104">${PHONE}</a>.`)}
 document.querySelectorAll('.kxQ button').forEach(b=>b.onclick=()=>answer(b.textContent));
 document.getElementById('kxForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('kxIn');if(i.value.trim())answer(i.value.trim());i.value=''};
