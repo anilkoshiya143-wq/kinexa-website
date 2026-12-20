@@ -469,7 +469,7 @@ const howBlock=`<section class="band"><div class="wrap">
 
 const MARQ=['One-on-One, Every Visit','Doctor of Physical Therapy','No Referral to Start','Free 15-Minute Consultation','Medicare','Blue Cross Blue Shield of Texas','UnitedHealthcare','Aetna','Curative','Sedgwick','Hip &amp; Knee Replacement Specialty','Hands-On Care Every Session'];
 const IMGD={'service-1':[367,224],'service-2':[366,224],'service-3':[366,224],'service-4':[366,224],'service-5':[366,227],'service-6':[367,227],'service-7':[1536,1024],'service-8':[366,227],'patient-consultation':[1536,1024]};
-const BODY=[['neck-pain','Neck',110,72],['shoulder-pain','Shoulder',62,102],['back-pain','Back',110,148],['hip-pain','Hip',82,240],['knee-pain','service-1',91,340],['foot-ankle','Foot &amp; ankle',130,420],['knee-replacement','Knee replacement'],['hip-replacement','Hip replacement'],['vestibular-rehab','Dizziness &amp; balance'],['post-op','After surgery'],['sports-injuries','Sports injury']];
+const BODY=[['neck-pain','Neck',110,72],['shoulder-pain','Shoulder',62,102],['back-pain','Back',110,148],['hip-pain','Hip',82,240],['knee-pain','Knee',91,340],['foot-ankle','Foot &amp; ankle',130,420],['knee-replacement','Knee replacement'],['hip-replacement','Hip replacement'],['vestibular-rehab','Dizziness &amp; balance'],['post-op','After surgery'],['sports-injuries','Sports injury']];
 const faqHTML=list=>list.map(([q,a])=>`<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('');
 const phaseTable=rows=>`<table class="stack"><thead><tr><th>Phase</th><th>Typical timing</th><th>Focus</th><th>Goals to move on</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
