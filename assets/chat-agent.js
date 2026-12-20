@@ -31,6 +31,29 @@ function answer(q){q=q.toLowerCase();add(q,true);
  if(/shoulder|rotator|frozen/.test(q)){add(`Yes, we treat shoulder pain, rotator cuff and frozen shoulder one-on-one. Tap Book appointment for a free 15-minute consultation.`);return}
  if(/balance|fall|vertigo|dizz/.test(q)){add(`Yes — balance/fall prevention and vestibular (vertigo) rehab. Tap Book appointment or call ${PHONE}.`);return}
  if(/parkinson/.test(q)){add(`Yes — LSVT BIG-based Parkinson's rehab, one-on-one. Tap Book appointment to talk first.`);return}
+
+ const areas=[
+ [/ankle|foot|heel|plantar|achilles|toe/,'foot/ankle pain, plantar fasciitis and Achilles issues','manual therapy, calf/foot strengthening, balance and gait training'],
+ [/elbow|tennis|golfer/,'elbow pain including tennis/golfer elbow','load management, grip/forearm strengthening and manual therapy'],
+ [/wrist|hand|finger|carpal/,'wrist/hand pain','mobility, grip strengthening and ergonomic advice'],
+ [/jaw|tmj|face/,'jaw/TMJ pain','gentle mobility, posture and neck treatment'],
+ [/groin|pelvic|pelvis/,'groin/pelvic pain','hip/core strengthening and movement retraining'],
+ [/thigh|hamstring|quad|calf|shin|leg pain/,'leg muscle pain and strains','progressive strengthening, flexibility and return-to-activity training'],
+ [/arm|bicep|tricep|forearm/,'arm pain','strengthening, mobility and load management'],
+ [/chest|rib|thoracic|upper back|mid back/,'upper/mid-back and rib pain','thoracic mobility, posture, breathing and strengthening'],
+ [/tailbone|coccyx|sacrum|si joint|sacroiliac/,'tailbone/SI joint pain','pelvic/hip strengthening, manual therapy and sitting strategies'],
+ [/arthritis|joint pain|stiff/,'arthritis and joint stiffness','strengthening around the joint, mobility and activity pacing'],
+ [/sprain|strain|tendon|ligament|acl|meniscus|tear/,'sprains, strains and tendon/ligament injuries','rehab progression, strength, balance and return-to-sport testing'],
+ [/surgery|post.?op|replacement|fracture|broken/,'post-surgical rehab','range of motion, strength, walking/stairs and milestone-based progression, in clinic or in-home first if you cannot drive'],
+ [/stroke|neuro|ms |multiple sclerosis|weakness/,'neurological rehab','strength, balance, gait and functional training'],
+ [/pregnan|postpartum|post.?partum/,'pregnancy/postpartum pain','safe strengthening, posture and pelvic/core work'],
+ [/work|desk|posture|ergonomic/,'work/desk-related pain','posture, ergonomics, mobility and strengthening'],
+ [/sport|running|pickleball|golf|tennis(?! elbow)/,'sports injuries','sport-specific strength, agility and return-to-play progression'],
+ [/dry needl/,'dry needling (when clinically appropriate)','combined with exercise and manual therapy, never as the only treatment'],
+ [/cupping|graston|iastm|scraping|tape|taping|manual|massage|stretch|mckenzie|mulligan/,'manual therapy, IASTM/Graston, cupping, taping, McKenzie and Mulligan approaches','always paired with exercise so results last'],
+ [/exercise|home program|strength|mobility|flexib/,'therapeutic exercise and home programs','built for your body and progressed one-on-one'],
+ [/pain|hurt|ache|sore|injur|physical therapy|pt\b|therapy|treatment|help.*(walk|move|stand|sit|sleep)/,'pain and movement problems across the body','a one-on-one assessment first, then manual therapy + targeted exercise + home program']];
+ for(const [re,what,how] of areas){if(re.test(q)){add(`Yes — we treat ${what} one-on-one with Dr. Koshiya, DPT: ${how}. No referral needed to start, free 15-minute consultation available. Tap Book appointment or call ${PHONE}. <br><small>General info only, not medical advice. Seek urgent care for chest pain, sudden weakness, loss of bowel/bladder control, fever with back pain, or pain after major trauma.</small>`);return}}
  if(/service|treat|sport/.test(q)){add(`One-on-one care with Dr. Koshiya, DPT: knee/hip replacement and post-surgical rehab, back/neck/shoulder pain, sports injuries, balance, vertigo and Parkinson's LSVT BIG. Free 15-minute consultation available.`);return}
  add(`I can help with booking, insurance, hours, location and services — or call us at <a href="tel:+19727774104">${PHONE}</a>.`)}
 document.querySelectorAll('.kxQ button').forEach(b=>b.onclick=()=>answer(b.textContent));
