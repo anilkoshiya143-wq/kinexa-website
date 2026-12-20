@@ -16,6 +16,7 @@ document.body.insertAdjacentHTML('beforeend',`<button id="kxBtn" aria-label="Cha
 <form id="kxForm"><input id="kxIn" placeholder="Type your question…" autocomplete="off"><button>Send</button></form></div>`);
 const box=document.getElementById('kxBox'),msgs=document.getElementById('kxMsgs'),lead=document.getElementById('kxLead');
 const add=(t,u)=>{const d=document.createElement('div');d.className='kxM'+(u?' kxU':'');d.innerHTML=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+add(`<small>Privacy: general info only, not medical advice. Please don't share detailed health information here. Name/phone are used only to call you back. <a href="/privacy-policy">Privacy Policy</a>. Emergency? Call 911.</small>`);
 add(`Hi! I can help with booking, insurance, hours and services. Call <a href="tel:+19727774104">${PHONE}</a> anytime.`);
 document.getElementById('kxBtn').onclick=()=>{box.classList.toggle('open');try{gtag('event','chat_open')}catch(e){}};
 function answer(q){q=q.toLowerCase();add(q,true);
