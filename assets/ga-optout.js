@@ -21,6 +21,11 @@
   var optedOut = false;
   try { optedOut = localStorage.getItem(KEY) === '1'; } catch (e) {}
   if (!optedOut && document.cookie.indexOf(KEY + '=1') !== -1) optedOut = true;
+  // Skip automated traffic: headless browsers, test tools and crawlers that run JavaScript.
+  try {
+    var ua = navigator.userAgent || '';
+    if (navigator.webdriver || /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Lighthouse|Chrome-Lighthouse|bot\b|crawler|spider|crawl|slurp|facebookexternalhit|Bytespider|GPTBot|ClaudeBot|PerplexityBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|YandexBot|Baiduspider/i.test(ua)) optedOut = true;
+  } catch (e) {}
   if (optedOut) window['ga-disable-' + GA_ID] = true;
   if (msg) {
     var show = function () {
