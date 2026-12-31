@@ -95,3 +95,12 @@ footer{background:var(--k-soft)!important;border-top:1px solid var(--k-line)}
 .whycard li,.whycard p,.whycard span{color:#EAF2FF!important}.whycard h3{color:#fff!important}
 .hg-cta h2,.hg-cta h3,.hg-cta p,.hg-cta li,.hg-cta span{color:#fff!important}.hg-cta a:not(.btn){color:#fff!important}
 .abig span{color:var(--k-blue)!important}
+
+/* Header fits on phones */
+@media(max-width:700px){header .logo img{width:132px!important;height:auto!important}header .burger{flex:none}}
+@media(max-width:374px){header .logo img{width:92px!important}header .hdrph{font-size:12px!important;padding:7px 9px!important;margin-left:6px!important}header .burger{padding:7px 9px!important;font-size:13px!important;margin-left:6px!important}}
+
+/* Social buttons keep white text */
+footer .sbtn,footer .sbtn *,main .sbtn,main .sbtn *,.sbtn,.sbtn span{color:#fff!important}
+/* Specialty cards: calmer titles on phones */
+@media(max-width:700px){.spectxt h3{font-size:22px!important;line-height:1.2!important}.spectxt .impcap{font-size:15px!important}}
