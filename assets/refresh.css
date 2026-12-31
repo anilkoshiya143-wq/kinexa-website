@@ -90,3 +90,8 @@ footer{background:var(--k-soft)!important;border-top:1px solid var(--k-line)}
 }
 
 @media(max-width:700px){main .ctas .btn{width:100%;min-height:52px;height:auto;padding:12px 20px;line-height:1.3;text-align:center;white-space:normal}}
+
+/* Keep light text on dark boxes */
+.whycard li,.whycard p,.whycard span{color:#EAF2FF!important}.whycard h3{color:#fff!important}
+.hg-cta h2,.hg-cta h3,.hg-cta p,.hg-cta li,.hg-cta span{color:#fff!important}.hg-cta a:not(.btn){color:#fff!important}
+.abig span{color:var(--k-blue)!important}
