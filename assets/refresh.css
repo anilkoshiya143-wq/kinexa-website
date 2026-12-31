@@ -117,3 +117,12 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 .whint{background:#0A4DB0!important;color:#fff!important;border:1px solid #0A4DB0!important;font-weight:600!important}
 .whycard{color:#1F2937!important}.whycard h3{color:#0B1B33!important}.whycard li,.whycard p,.whycard span{color:#1F2937!important}
 .wback{color:#0A4DB0!important}.wback:hover{color:#083C8A!important}
+
+/* Hero: therapist row, same-day line, insurance and text-your-card */
+.hdoc{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.hdoc img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
+.hdoc p{margin:0!important;line-height:1.35}.hdoc b{display:block;color:var(--k-ink);font-size:20px}
+.vhero .hurt{margin:16px 0 8px;font-size:18px!important;line-height:1.45}.vhero .hurt b{color:var(--k-blue)}
+.hins{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--k-line)}
+.hins p{margin:0 0 8px;font-size:16px!important;line-height:1.5}.hins a{font-weight:600}
+@media(max-width:700px){section.vhero{padding-top:20px!important}.vhero .eyebrow.heb{margin-bottom:8px!important}.vhero h1.hh1{margin-bottom:14px!important}.hdoc{margin-bottom:14px}section.vhero .lede{line-height:1.5!important}}
