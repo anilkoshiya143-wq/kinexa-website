@@ -2,16 +2,40 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home-exercise-program", "destination": "/how-we-treat", "permanent": true }
+    {
+      "source": "/home-exercise-program",
+      "destination": "/how-we-treat",
+      "permanent": true
+    },
+    {
+      "source": "/post-surgical-in-home-pt",
+      "destination": "/in-home-pt",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-outpatient-pt",
+      "destination": "/in-home-pt",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)\\.(webp|jpg|png|mp4)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/assets/3d/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }
