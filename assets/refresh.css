@@ -149,3 +149,4 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 @media(max-width:374px){.hdoc span{font-size:13px}}
 .hdoc .hsep{font-style:normal}
 @media(max-width:700px){.hdoc .hsep{display:none}.hdoc .hlic{display:block}.hdoc p{line-height:1.25!important}}
+.hpay .hcard a{font-weight:600;text-decoration:underline}
