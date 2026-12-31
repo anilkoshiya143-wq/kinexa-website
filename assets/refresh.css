@@ -1,0 +1,83 @@
+/* Kinexa refresh: simple, modern, elegant. Loaded last so it refines the earlier layers. */
+:root{
+  --k-ink:#0F2240;--k-text:#2E3A4E;--k-muted:#5B6678;
+  --k-blue:#0A4DB0;--k-blue-d:#083C8A;--k-gold:#E3AE12;
+  --k-soft:#F6F7F9;--k-line:#E6E9EF;
+  --k-serif:"Fraunces",Georgia,"Times New Roman",serif;
+}
+
+/* Type */
+body{color:var(--k-text);line-height:1.65;-webkit-font-smoothing:antialiased}
+main h1,main h2,section h1,section h2,.vhero h1.hh1{font-family:var(--k-serif)!important;font-weight:600!important;letter-spacing:-.015em!important;color:var(--k-ink)!important;font-optical-sizing:auto}
+main h2{line-height:1.15}
+main h3{font-weight:600;color:var(--k-ink)}
+main p,main li{color:var(--k-text)}
+.lede{color:var(--k-muted)!important;font-size:clamp(17px,1.4vw,19px)}
+
+/* Eyebrows: quiet label instead of pills */
+main .eyebrow{background:none!important;padding:0!important;border-radius:0!important;color:var(--k-blue)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+main .eyebrow::before{content:"";display:inline-block;width:22px;height:2px;background:var(--k-gold);vertical-align:middle;margin:-2px 10px 0 0}
+
+/* Buttons: one primary colour, one quiet secondary */
+.btn{font-weight:600!important;letter-spacing:.01em;box-shadow:none!important;transition:background .2s,color .2s,border-color .2s,transform .2s!important}
+.btn.y{background:var(--k-blue)!important;color:#fff!important;border-color:var(--k-blue)!important}
+.btn.y:hover{background:var(--k-blue-d)!important;border-color:var(--k-blue-d)!important;transform:translateY(-1px)}
+main .btn.b,main .btn.o,main .btn.ghost{background:#fff!important;color:var(--k-blue)!important;border:1.5px solid #C9D5EA!important}
+main .btn.b:hover,main .btn.o:hover,main .btn.ghost:hover{border-color:var(--k-blue)!important}
+header .btn.y{min-height:42px;padding:0 20px}
+
+/* Header: clean hairline */
+header{border-bottom:1px solid var(--k-line)!important;border-image:none!important;background:rgba(255,255,255,.92)!important}
+header.scrolled{box-shadow:0 6px 20px rgba(15,34,64,.06)!important}
+header nav a,header nav button{font-weight:500}
+
+/* Hero */
+section.vhero{padding-top:clamp(48px,6vw,96px)!important;padding-bottom:clamp(48px,6vw,96px)!important;background:linear-gradient(180deg,#fff,var(--k-soft))!important;border-bottom:1px solid var(--k-line)!important}
+.vhero h1.hh1{font-size:clamp(38px,5vw,64px)!important;line-height:1.06!important;margin-bottom:22px!important}
+.kx3d:after,.kx3dl::before,.kx3dl::after{display:none!important}
+.kx3dl{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--k-ink)!important;text-shadow:none!important}
+.kx3dl:nth-child(3){color:var(--k-blue)!important;font-style:italic;font-weight:500}
+.vhero .htrust{font-weight:500!important;color:var(--k-muted);font-size:15px}
+.vhero .ctas a.btn.y+a.btn.y{display:none!important}
+.vhero .vintro video{border-radius:20px;box-shadow:0 24px 60px rgba(15,34,64,.14)}
+
+/* Section rhythm: whitespace instead of ornaments */
+.view:has(>.vhero)>section+section::before,.view:has(>.vhero)>section+section::after{display:none!important;content:none!important}
+.view:has(>.vhero)>section+section:nth-of-type(odd){background:#fff!important}
+main section.band{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+main section.band.tint,main section.band.spec{background:var(--k-soft)!important}
+
+/* Feature strip: plain words, no pills */
+.marq{background:#fff!important;border-bottom:1px solid var(--k-line)!important;padding:14px 0!important}
+.mtrack li{border:0!important;box-shadow:none!important;background:none!important;padding:0 6px!important;font-weight:500!important;color:var(--k-text)!important}
+.mtrack li.msep{color:var(--k-gold)!important;font-size:10px!important}
+.mtrack .mck{color:var(--k-blue)}
+
+/* Insurer logos: calm grey, colour on hover */
+.insband{background:#fff!important;padding:28px 0!important}
+.inshd{color:var(--k-muted)!important;font-size:12px!important}
+.itrack img{filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s}
+.imarq:hover .itrack img{filter:none;opacity:1}
+
+/* Cards */
+main .card,main .speccard,main .rvcard,main .note,main .inscard{border-radius:18px!important;border:1px solid var(--k-line)!important;box-shadow:0 1px 2px rgba(15,34,64,.03)!important;transition:box-shadow .25s,transform .25s}
+main a.card:hover,main a.speccard:hover{box-shadow:0 16px 36px rgba(15,34,64,.09)!important;transform:translateY(-3px)}
+main .card img{border-radius:12px!important}
+main .card .more{font-weight:600}
+
+/* Reviews: even, tidy cards (full text on the reviews page) */
+.hrevgrid{align-items:start}
+.hrevgrid .rvcard blockquote{max-height:11.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.rvst{color:var(--k-gold)!important}
+.rvav{background:var(--k-ink)!important}
+
+/* Links */
+main a:not(.btn):not(.card):not(.speccard){text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* Footer */
+footer{background:var(--k-soft)!important;border-top:1px solid var(--k-line)}
+
+@media(max-width:700px){
+  .vhero h1.hh1{font-size:36px!important}
+  main section.band{padding-top:52px;padding-bottom:52px}
+}
