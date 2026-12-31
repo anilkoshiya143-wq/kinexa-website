@@ -144,3 +144,8 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 @media(max-width:374px){.vhero .eyebrow.heb{margin:0 0 6px!important;font-size:11px!important}}
 @media(max-width:700px){.vhero h1.hh1{font-size:26px!important;line-height:1.16!important}.vhero .hblue{text-wrap:wrap}.vhero .hblue{letter-spacing:-.025em}}
 @media(max-width:374px){.vhero h1.hh1{font-size:22px!important}.hdoc b{font-size:15px}section.vhero .lede{font-size:15.5px!important;line-height:1.4!important}}
+.hdoc .hlic{white-space:nowrap}
+@media(max-width:700px){.hdoc span{font-size:14px}.hdoc{gap:10px}}
+@media(max-width:374px){.hdoc span{font-size:13px}}
+.hdoc .hsep{font-style:normal}
+@media(max-width:700px){.hdoc .hsep{display:none}.hdoc .hlic{display:block}.hdoc p{line-height:1.25!important}}
