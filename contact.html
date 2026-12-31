@@ -2020,6 +2020,8 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');if(!a||typeof window.gtag!=='function')return;
  if(a.href.startsWith('tel:'))window.gtag('event','phone_click',{link_url:'tel:clinic'});
  else if(a.href.includes('kinexapt.janeapp.com'))window.gtag('event','appointment_click',{link_url:'JaneApp'});
+ else if(a.href.startsWith('sms:'))window.gtag('event','text_click',{link_url:'sms:clinic'});
+ else if(/google\.com\/maps|maps\.google|maps\.apple|goo\.gl\/maps|maps\.app\.goo\.gl/.test(a.href))window.gtag('event','directions_click',{link_url:'maps'});
 });
 burger.addEventListener('click',()=>{document.documentElement.style.setProperty('--hb',Math.round(document.querySelector('header').getBoundingClientRect().bottom)+'px');const s=nav.classList.toggle('show');burger.setAttribute('aria-expanded',String(s));burger.textContent=s?'Close':'Menu'});
 const legacy=()=>{const f=location.hash.slice(1);if(f&&views[f]&&f!=='home'){location.replace(pathOf(f));return true}if(f==='home'&&location.pathname!=='/'){location.replace('/');return true}return false};
