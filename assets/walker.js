@@ -7,7 +7,7 @@
    the visitor prefers reduced motion. */
 (function () {
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BASE = '72,140,255', LIGHT = '190,220,255';
+  var BASE = '10,77,176', LIGHT = '227,174,18';
   var YAW = 0.38, CAM = 5;               // view angle (radians) and camera distance (m)
 
   function hash(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
@@ -188,7 +188,7 @@
     }
     k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 
-    x.globalCompositeOperation = 'lighter';
+    x.globalCompositeOperation = 'source-over';
 
     // Floating motes.
     for (var m = 0; m < this.motes.length; m++) {
@@ -262,7 +262,7 @@
       }
       (depth > 0.62 && k < 0.6 && e < 0.5 ? hi : lo).push(sx, syy, a);
     }
-    var sz = 1.25;
+    var sz = 1.6;
     x.fillStyle = 'rgb(' + BASE + ')';
     for (i = 0; i < lo.length; i += 3) { x.globalAlpha = lo[i + 2]; x.fillRect(lo[i], lo[i + 1], sz, sz); }
     x.fillStyle = 'rgb(' + LIGHT + ')';
