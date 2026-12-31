@@ -104,3 +104,6 @@ footer{background:var(--k-soft)!important;border-top:1px solid var(--k-line)}
 footer .sbtn,footer .sbtn *,main .sbtn,main .sbtn *,.sbtn,.sbtn span{color:#fff!important}
 /* Specialty cards: calmer titles on phones */
 @media(max-width:700px){.spectxt h3{font-size:22px!important;line-height:1.2!important}.spectxt .impcap{font-size:15px!important}}
+
+/* Specialty images: soft light tile instead of blue */
+section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:linear-gradient(160deg,#F2F5F9,#DFE6EF)!important;border:1px solid #D8DFE9!important;box-shadow:none!important;filter:none!important}
