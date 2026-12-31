@@ -7,7 +7,7 @@
    the visitor prefers reduced motion. */
 (function () {
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var BASE = '10,77,176', LIGHT = '227,174,18';
+  var BASE = '20,70,160', LIGHT = '0,132,255', GOLD = '227,174,18', INK = '11,27,51';
   var YAW = 0.38, CAM = 5;               // view angle (radians) and camera distance (m)
 
   function hash(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
@@ -190,27 +190,23 @@
 
     x.globalCompositeOperation = 'source-over';
 
-    // Floating motes.
-    for (var m = 0; m < this.motes.length; m++) {
+    // Sparse data motes.
+    for (var m = 0; m < this.motes.length; m += 2) {
       var mo = this.motes[m], my = ((mo.y - clock * mo.v) % 1 + 1) % 1;
-      x.fillStyle = 'rgba(' + BASE + ',' + (0.12 + 0.12 * Math.sin(clock * 1.5 + mo.ph)).toFixed(3) + ')';
-      x.fillRect(mo.x * W, my * H, 1.4, 1.4);
+      x.fillStyle = 'rgba(' + LIGHT + ',' + (0.18 + 0.15 * Math.sin(clock * 1.5 + mo.ph)).toFixed(3) + ')';
+      x.fillRect(mo.x * W, my * H, 1.2, 1.2);
     }
-
-    // Flowing streams near the floor, and floor dots sliding back under the feet.
-    for (var l = 0; l < 3; l++) {
-      for (var px = 0; px < W; px += 3) {
-        var wy = gy - 4 + l * 7 + Math.sin(px * 0.011 + clock * (0.7 + l * 0.2) + l * 2) * (8 + l * 3);
-        var fade = Math.sin(Math.PI * px / W);
-        x.fillStyle = 'rgba(' + BASE + ',' + (0.16 * fade).toFixed(3) + ')';
-        x.fillRect(px, wy, 1.2, 1.2);
-      }
+    // Perspective grid floor that slides back under the feet.
+    var hz = gy - H * 0.1, step = 0.12 * S, off = ((this.q / (2 * Math.PI)) * 1.3 * S) % step;
+    x.lineWidth = 1;
+    for (var gl = 0; gl < 6; gl++) {
+      var tt = gl / 5, yy = hz + (H - hz) * tt * tt;
+      x.strokeStyle = 'rgba(' + BASE + ',' + (0.05 + 0.12 * tt).toFixed(3) + ')';
+      x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke();
     }
-    var step = 0.12 * S, off = ((this.q / (2 * Math.PI)) * 1.3 * S) % step;
-    for (var gx = -off; gx < W; gx += step) {
-      var gf = Math.sin(Math.PI * clamp(gx / W, 0, 1));
-      x.fillStyle = 'rgba(' + BASE + ',' + (0.3 * gf).toFixed(3) + ')';
-      x.fillRect(gx, gy, 2, 1.2);
+    for (var gx = -off - 6 * step; gx < W + 6 * step; gx += step) {
+      x.strokeStyle = 'rgba(' + BASE + ',0.08)';
+      x.beginPath(); x.moveTo(cx + (gx - cx) * 0.35, hz); x.lineTo(cx + (gx - cx) * 1.6, H); x.stroke();
     }
 
     // The body.
@@ -262,13 +258,72 @@
       }
       (depth > 0.62 && k < 0.6 && e < 0.5 ? hi : lo).push(sx, syy, a);
     }
-    var sz = 1.6;
+    var sz = 1.2;
     x.fillStyle = 'rgb(' + BASE + ')';
     for (i = 0; i < lo.length; i += 3) { x.globalAlpha = lo[i + 2]; x.fillRect(lo[i], lo[i + 1], sz, sz); }
     x.fillStyle = 'rgb(' + LIGHT + ')';
     for (i = 0; i < hi.length; i += 3) { x.globalAlpha = hi[i + 2]; x.fillRect(hi[i], hi[i + 1], sz, sz); }
     x.globalAlpha = 1;
     x.globalCompositeOperation = 'source-over';
+
+    // Scan line sweeping down the panel.
+    var scanY = ((clock * 0.28) % 1) * H, sg2 = x.createLinearGradient(0, scanY - 26, 0, scanY);
+    sg2.addColorStop(0, 'rgba(' + LIGHT + ',0)'); sg2.addColorStop(1, 'rgba(' + LIGHT + ',0.10)');
+    x.fillStyle = sg2; x.fillRect(0, scanY - 26, W, 26);
+    x.fillStyle = 'rgba(' + LIGHT + ',0.45)'; x.fillRect(0, scanY, W, 1);
+
+    // Motion-capture skeleton, joint markers and live angles.
+    var vis = (1 - clamp(k * 2.5, 0, 1)) * (1 - clamp(e * 2.5, 0, 1));
+    if (vis > 0.02) {
+      var proj = function (J) {
+        var Xr = J[0] * cy - J[2] * sy, Zr = J[0] * sy + J[2] * cy, sc = S * CAM / (CAM - Zr);
+        return [cx + Xr * sc, gy - (J[1] + lift) * sc];
+      };
+      var bones = [3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 0, 1];
+      x.globalAlpha = vis;
+      x.lineWidth = 1.4; x.strokeStyle = 'rgba(' + GOLD + ',0.95)';
+      x.beginPath();
+      bones.forEach(function (bi) { var a1 = proj(seg[bi][0]), b1 = proj(seg[bi][1]); x.moveTo(a1[0], a1[1]); x.lineTo(b1[0], b1[1]); });
+      x.stroke();
+      var joints = [seg[3][0], seg[3][1], seg[4][1], seg[6][1], seg[7][1], seg[9][0], seg[9][1], seg[10][1], seg[12][1], seg[13][1], seg[0][1]];
+      joints.forEach(function (J) { var q2 = proj(J); x.beginPath(); x.arc(q2[0], q2[1], 3, 0, 6.2832); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = 'rgb(' + GOLD + ')'; x.stroke(); });
+      var ang = function (A, B, C) {
+        var ux = A[0] - B[0], uy = A[1] - B[1], vx = C[0] - B[0], vy = C[1] - B[1];
+        var c0 = (ux * vx + uy * vy) / (Math.sqrt(ux * ux + uy * uy) * Math.sqrt(vx * vx + vy * vy) || 1);
+        return Math.round(180 - Math.acos(clamp(c0, -1, 1)) * 57.2958);
+      };
+      var kneeA = ang(seg[3][0], seg[3][1], seg[4][1]);
+      var hipA = Math.round(Math.abs(Math.atan2(seg[3][1][0] - seg[3][0][0], seg[3][0][1] - seg[3][1][1])) * 57.2958);
+      var tag = function (J, txt, dx) {
+        var q2 = proj(J); x.font = '600 11px ui-monospace,SFMono-Regular,Menlo,monospace';
+        var tw = x.measureText(txt).width + 12, tx0 = q2[0] + dx, ty0 = q2[1] - 9;
+        x.fillStyle = 'rgba(255,255,255,0.92)'; x.fillRect(tx0, ty0, tw, 18);
+        x.strokeStyle = 'rgba(' + BASE + ',0.35)'; x.lineWidth = 1; x.strokeRect(tx0 + .5, ty0 + .5, tw - 1, 17);
+        x.fillStyle = 'rgb(' + INK + ')'; x.fillText(txt, tx0 + 6, ty0 + 13);
+      };
+      tag(seg[3][1], 'KNEE ' + kneeA + '\u00b0', 14);
+      tag(seg[3][0], 'HIP ' + hipA + '\u00b0', 16);
+      x.globalAlpha = 1;
+    }
+
+    // Corner brackets and label.
+    var bi2 = 14, bl = 18;
+    x.strokeStyle = 'rgba(' + BASE + ',0.45)'; x.lineWidth = 1.5;
+    x.beginPath();
+    x.moveTo(bi2, bi2 + bl); x.lineTo(bi2, bi2); x.lineTo(bi2 + bl, bi2);
+    x.moveTo(W - bi2 - bl, bi2); x.lineTo(W - bi2, bi2); x.lineTo(W - bi2, bi2 + bl);
+    x.moveTo(bi2, H - bi2 - bl); x.lineTo(bi2, H - bi2); x.lineTo(bi2 + bl, H - bi2);
+    x.moveTo(W - bi2 - bl, H - bi2); x.lineTo(W - bi2, H - bi2); x.lineTo(W - bi2, H - bi2 - bl);
+    x.stroke();
+    if (this.m < 0.5) {
+      x.globalAlpha = 1 - this.m * 2;
+      x.font = '600 10px ui-monospace,SFMono-Regular,Menlo,monospace'; x.fillStyle = 'rgba(' + INK + ',0.6)';
+      x.fillText('GAIT ANALYSIS', bi2 + 8, H - bi2 - 6);
+      var blink = Math.sin(clock * 4) > 0 ? 1 : 0.35;
+      x.fillStyle = 'rgba(220,38,38,' + blink + ')'; x.beginPath(); x.arc(W - bi2 - 44, H - bi2 - 9.5, 3, 0, 6.2832); x.fill();
+      x.fillStyle = 'rgba(' + INK + ',0.6)'; x.fillText('LIVE', W - bi2 - 36, H - bi2 - 6);
+      x.globalAlpha = 1;
+    }
   };
 
   function init() {
