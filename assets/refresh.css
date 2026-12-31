@@ -142,3 +142,5 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 @media(max-width:374px){.vhero h1.hh1{font-size:25px!important}section.vhero .lede{font-size:16px!important}.hdoc span{font-size:14px}.hdoc{margin-bottom:8px}.hdoc img{width:44px;height:44px}section.vhero{padding-top:10px!important}}
 @media(max-width:700px){.vhero .eyebrow.heb{margin:0 0 10px!important}}
 @media(max-width:374px){.vhero .eyebrow.heb{margin:0 0 6px!important;font-size:11px!important}}
+@media(max-width:700px){.vhero h1.hh1{font-size:26px!important;line-height:1.16!important}.vhero .hblue{text-wrap:wrap}.vhero .hblue{letter-spacing:-.025em}}
+@media(max-width:374px){.vhero h1.hh1{font-size:22px!important}.hdoc b{font-size:15px}section.vhero .lede{font-size:15.5px!important;line-height:1.4!important}}
