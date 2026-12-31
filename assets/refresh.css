@@ -117,3 +117,26 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 .whint{background:#0A4DB0!important;color:#fff!important;border:1px solid #0A4DB0!important;font-weight:600!important}
 .whycard{color:#1F2937!important}.whycard h3{color:#0B1B33!important}.whycard li,.whycard p,.whycard span{color:#1F2937!important}
 .wback{color:#0A4DB0!important}.wback:hover{color:#083C8A!important}
+
+/* First screen: therapist, problem, one sentence, call, then insurance and price */
+.hdoc{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.hdoc img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
+.hdoc p{margin:0!important;line-height:1.35}.hdoc b{display:block;color:var(--k-ink);font-size:17px}.hdoc span{font-size:15px;color:var(--k-muted)}
+.vhero h1.hh1{font-size:clamp(36px,4.4vw,56px)!important}.vhero .hblue{color:var(--k-blue)}
+.vhero .hfree{margin:10px 0 0;font-weight:600;color:var(--k-ink)!important;font-size:16px!important}
+.hpay{margin:20px 0 14px;padding-top:16px;border-top:1px solid var(--k-line)}
+.hpay p{margin:0 0 6px;font-size:16px!important;line-height:1.5}
+#kxHead small{color:#fff!important;opacity:1}
+.kxWhen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kxWhen p{grid-column:1/-1;margin:4px 0 0;font-weight:600;font-size:15px}
+@media(max-width:700px){
+  section.vhero{padding-top:16px!important}
+  .hdoc{margin-bottom:12px}.hdoc img{width:52px;height:52px}
+  .vhero h1.hh1{font-size:29px!important;line-height:1.12!important;margin-bottom:10px!important}
+  section.vhero .lede{font-size:17px!important;line-height:1.45!important;margin-bottom:14px!important}
+  .vhero .ctas{gap:10px!important;margin-top:0!important}
+}
+.vhero .hnb{white-space:nowrap}.vhero .hblue{display:block}
+#kxLeadMsg{font-weight:600;font-size:15px;color:#0B1B33}
+#kxBox.booking #kxMsgs{flex:0 0 96px!important;min-height:0!important}
+#kxBox.booking .kxLead{flex:1 1 auto!important;max-height:none!important}
+@media(max-width:374px){.vhero h1.hh1{font-size:25px!important}section.vhero .lede{font-size:16px!important}.hdoc span{font-size:14px}.hdoc{margin-bottom:8px}.hdoc img{width:44px;height:44px}section.vhero{padding-top:10px!important}}
