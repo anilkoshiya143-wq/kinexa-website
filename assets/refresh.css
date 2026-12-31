@@ -153,6 +153,5 @@ section.spec .speccard img.impl3d,section.spec .speccard img.impl{background:lin
 /* Highlighted insurance and cost lines; bottom bar with chat */
 .hpay .hbox{background:#EAF1FC;border-left:4px solid var(--k-blue);border-radius:10px;padding:12px 14px;margin:0 0 10px;color:var(--k-ink)!important}
 .hpay .hbox.hcard{background:#FFF6D6;border-left-color:var(--k-gold)}
-.mbar{grid-template-columns:.62fr 1.45fr 1fr!important}
 .mbar a{white-space:nowrap;font-size:15.5px}
 @media(max-width:374px){.mbar{gap:6px!important;padding-left:8px!important;padding-right:8px!important}.mbar a{font-size:14px}}
